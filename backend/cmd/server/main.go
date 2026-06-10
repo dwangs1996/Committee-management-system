@@ -5,6 +5,7 @@ import (
 	"log"
 	"net/http"
 
+	"committee-management-system/backend/internal/auth"
 	"committee-management-system/backend/internal/config"
 	"committee-management-system/backend/internal/database"
 
@@ -29,6 +30,11 @@ func main() {
 		AllowHeaders:     []string{"Origin", "Content-Type", "Authorization"},
 		AllowCredentials: true,
 	}))
+
+	authRepo := auth.NewRepository(dbpool)
+	authService := auth.NewService(authRepo)
+	authHandler := auth.NewHandler(authService)
+	auth.RegisterRoutes(router, authHandler)
 
 	router.GET("/api/health", func(c *gin.Context) {
 		err := dbpool.Ping(context.Background())
