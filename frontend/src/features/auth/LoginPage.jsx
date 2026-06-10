@@ -2,7 +2,7 @@ import { useState } from "react";
 import { loginUser } from "./authApi";
 import "./LoginPage.css";
 
-function LoginPage() {
+function LoginPage({ onLoginSuccess }) {
   const [email, setEmail] = useState("admin@cms.local");
   const [password, setPassword] = useState("admin123");
   const [error, setError] = useState("");
@@ -23,6 +23,10 @@ function LoginPage() {
 
       setUser(data.user);
       setToken(data.token);
+
+      if (onLoginSuccess) {
+        onLoginSuccess(data.user);
+    }
     } catch (err) {
       setError(err.message);
     }

@@ -1,0 +1,57 @@
+import "./DashboardPage.css";
+
+function DashboardPage({ user, onLogout }) {
+  return (
+    <main className="dashboard-page">
+      <header className="dashboard-header">
+        <div>
+          <h1>Committee Management System</h1>
+          <p>Welcome, {user.full_name}</p>
+        </div>
+
+        <button onClick={onLogout}>Logout</button>
+      </header>
+
+      <section className="dashboard-card">
+        <h2>Dashboard</h2>
+        <p>You are logged in successfully.</p>
+
+        <div className="user-details">
+          <p>
+            <strong>Name:</strong> {user.full_name}
+          </p>
+          <p>
+            <strong>Email:</strong> {user.email}
+          </p>
+          <p>
+            <strong>Role:</strong> {user.roles.join(", ")}
+          </p>
+        </div>
+      </section>
+
+      <section className="dashboard-grid">
+        <div className="summary-card">
+          <h3>Committees</h3>
+          <p>Coming soon</p>
+        </div>
+
+        <div className="summary-card">
+          <h3>Meetings</h3>
+          <p>Coming soon</p>
+        </div>
+
+        <div className="summary-card">
+          <h3>Actions</h3>
+          <p>Coming soon</p>
+        </div>
+
+        <div className="summary-card">
+          <h3>Reports</h3>
+          <p>Coming soon</p>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+export default DashboardPage;
