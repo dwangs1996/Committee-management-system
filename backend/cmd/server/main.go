@@ -1,0 +1,56 @@
+package main
+
+import (
+	"context"
+	"log"
+	"net/http"
+
+	"committee-management-system/backend/internal/config"
+	"committee-management-system/backend/internal/database"
+
+	"github.com/gin-contrib/cors"
+	"github.com/gin-gonic/gin"
+)
+
+func main() {
+	cfg := config.LoadConfig()
+
+	dbpool, err := database.ConnectDB(cfg)
+	if err != nil {
+		log.Fatal("Failed to connect to database: ", err)
+	}
+	defer dbpool.Close()
+
+	router := gin.Default()
+
+	router.Use(cors.New(cors.Config{
+		AllowOrigins:     []string{"http://localhost:5173"},
+		AllowMethods:     []string{"GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"},
+		AllowHeaders:     []string{"Origin", "Content-Type", "Authorization"},
+		AllowCredentials: true,
+	}))
+
+	router.GET("/api/health", func(c *gin.Context) {
+		err := dbpool.Ping(context.Background())
+		if err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{
+				"status":   "error",
+				"database": "disconnected",
+				"message":  err.Error(),
+			})
+			return
+		}
+
+		c.JSON(http.StatusOK, gin.H{
+			"status":   "ok",
+			"database": "connected",
+		})
+	})
+
+	log.Println("Server running on port " + cfg.AppPort)
+
+	err = router.Run(":" + cfg.AppPort)
+	if err != nil {
+		log.Fatal("Failed to start server: ", err)
+	}
+}
