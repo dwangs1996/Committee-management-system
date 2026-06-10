@@ -35,14 +35,22 @@ func (s *Service) Login(ctx context.Context, req LoginRequest) (*LoginResponse, 
 		return nil, errors.New("failed to load user roles")
 	}
 
+	userResponse := UserResponse{
+		ID:       user.ID,
+		FullName: user.FullName,
+		Email:    user.Email,
+		Roles:    roles,
+	}
+
+	token, err := GenerateJWT("change_this_later", userResponse)
+	if err != nil {
+		return nil, errors.New("failed to generate login token")
+	}
+
 	response := &LoginResponse{
 		Message: "Login successful",
-		User: UserResponse{
-			ID:       user.ID,
-			FullName: user.FullName,
-			Email:    user.Email,
-			Roles:    roles,
-		},
+		Token:   token,
+		User:    userResponse,
 	}
 
 	return response, nil
