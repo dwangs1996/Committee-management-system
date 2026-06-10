@@ -34,7 +34,7 @@ func main() {
 	authRepo := auth.NewRepository(dbpool)
 	authService := auth.NewService(authRepo)
 	authHandler := auth.NewHandler(authService)
-	auth.RegisterRoutes(router, authHandler)
+	auth.RegisterRoutes(router, authHandler, cfg.JWTSecret)
 
 	router.GET("/api/health", func(c *gin.Context) {
 		err := dbpool.Ping(context.Background())
