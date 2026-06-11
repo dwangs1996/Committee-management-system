@@ -12,4 +12,5 @@ func RegisterRoutes(router *gin.Engine, handler *Handler, jwtSecret string) {
 	userRoutes.Use(middleware.RequireRole("Administrator"))
 
 	userRoutes.GET("", handler.GetAllUsers)
+	userRoutes.POST("", handler.CreateUser)
 }

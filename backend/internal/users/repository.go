@@ -66,3 +66,77 @@ func (r *Repository) GetAllUsers(ctx context.Context) ([]UserResponse, error) {
 
 	return users, nil
 }
+
+func (r *Repository) CreateUser(ctx context.Context, req CreateUserRequest, passwordHash string) (*UserResponse, error) {
+	tx, err := r.DB.Begin(ctx)
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback(ctx)
+
+	insertUserQuery := `
+		INSERT INTO users (
+			full_name,
+			email,
+			password_hash,
+			department,
+			position
+		)
+		VALUES ($1, $2, $3, $4, $5)
+		RETURNING id, full_name, email, COALESCE(department, ''), COALESCE(position, ''), is_active, created_at;
+	`
+
+	var user UserResponse
+
+	err = tx.QueryRow(
+		ctx,
+		insertUserQuery,
+		req.FullName,
+		req.Email,
+		passwordHash,
+		req.Department,
+		req.Position,
+	).Scan(
+		&user.ID,
+		&user.FullName,
+		&user.Email,
+		&user.Department,
+		&user.Position,
+		&user.IsActive,
+		&user.CreatedAt,
+	)
+
+	if err != nil {
+		return nil, err
+	}
+
+	insertRoleQuery := `
+		INSERT INTO user_roles (user_id, role_id)
+		VALUES ($1, $2);
+	`
+
+	_, err = tx.Exec(ctx, insertRoleQuery, user.ID, req.RoleID)
+	if err != nil {
+		return nil, err
+	}
+
+	roleQuery := `
+		SELECT name
+		FROM roles
+		WHERE id = $1;
+	`
+
+	var roleName string
+	err = tx.QueryRow(ctx, roleQuery, req.RoleID).Scan(&roleName)
+	if err != nil {
+		return nil, err
+	}
+
+	user.Roles = []string{roleName}
+
+	if err := tx.Commit(ctx); err != nil {
+		return nil, err
+	}
+
+	return &user, nil
+}

@@ -12,3 +12,12 @@ type UserResponse struct {
 	Roles      []string  `json:"roles"`
 	CreatedAt  time.Time `json:"created_at"`
 }
+
+type CreateUserRequest struct {
+	FullName   string `json:"full_name" binding:"required"`
+	Email      string `json:"email" binding:"required,email"`
+	Password   string `json:"password" binding:"required,min=6"`
+	Department string `json:"department"`
+	Position   string `json:"position"`
+	RoleID     int    `json:"role_id" binding:"required"`
+}
