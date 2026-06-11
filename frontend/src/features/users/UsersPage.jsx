@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { getUsers } from "./usersApi";
+import CreateUserForm from "./CreateUserForm";
 import "./UsersPage.css";
 
 function UsersPage({ onBack }) {
   const [users, setUsers] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const [showCreateForm, setShowCreateForm] = useState(false);
 
   useEffect(() => {
     async function loadUsers() {
@@ -30,8 +32,21 @@ function UsersPage({ onBack }) {
           <p>View system users and their assigned roles.</p>
         </div>
 
-        <button onClick={onBack}>Back to Dashboard</button>
+        <div className="users-header-actions">
+            <button onClick={() => setShowCreateForm(true)}>Create User</button>
+            <button onClick={onBack}>Back to Dashboard</button>
+        </div>
       </header>
+
+      {showCreateForm && (
+        <CreateUserForm
+            onUserCreated={(newUser) => {
+                setUsers((prevUsers) => [...prevUsers, newUser]);
+                setShowCreateForm(false);
+            }}
+            onCancel={() => setShowCreateForm(false)}
+        />
+    )}
 
       <section className="users-card">
         {loading && <p>Loading users...</p>}
