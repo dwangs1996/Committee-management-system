@@ -8,6 +8,7 @@ import (
 	"committee-management-system/backend/internal/auth"
 	"committee-management-system/backend/internal/config"
 	"committee-management-system/backend/internal/database"
+	"committee-management-system/backend/internal/users"
 
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
@@ -35,6 +36,11 @@ func main() {
 	authService := auth.NewService(authRepo)
 	authHandler := auth.NewHandler(authService)
 	auth.RegisterRoutes(router, authHandler, cfg.JWTSecret)
+
+	usersRepo := users.NewRepository(dbpool)
+	usersService := users.NewService(usersRepo)
+	usersHandler := users.NewHandler(usersService)
+	users.RegisterRoutes(router, usersHandler, cfg.JWTSecret)
 
 	router.GET("/api/health", func(c *gin.Context) {
 		err := dbpool.Ping(context.Background())

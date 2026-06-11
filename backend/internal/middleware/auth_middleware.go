@@ -80,3 +80,37 @@ func AuthMiddleware(jwtSecret string) gin.HandlerFunc {
 		c.Next()
 	}
 }
+
+func RequireRole(requiredRole string) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		rolesValue, exists := c.Get("roles")
+		if !exists {
+			c.JSON(http.StatusForbidden, gin.H{
+				"message": "User roles not found",
+			})
+			c.Abort()
+			return
+		}
+
+		roles, ok := rolesValue.([]string)
+		if !ok {
+			c.JSON(http.StatusForbidden, gin.H{
+				"message": "Invalid user roles",
+			})
+			c.Abort()
+			return
+		}
+
+		for _, role := range roles {
+			if role == requiredRole {
+				c.Next()
+				return
+			}
+		}
+
+		c.JSON(http.StatusForbidden, gin.H{
+			"message": "You do not have permission to access this resource",
+		})
+		c.Abort()
+	}
+}
