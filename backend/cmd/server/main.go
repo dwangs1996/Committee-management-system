@@ -6,6 +6,7 @@ import (
 	"net/http"
 
 	"committee-management-system/backend/internal/auth"
+	"committee-management-system/backend/internal/committees"
 	"committee-management-system/backend/internal/config"
 	"committee-management-system/backend/internal/database"
 	"committee-management-system/backend/internal/users"
@@ -41,6 +42,11 @@ func main() {
 	usersService := users.NewService(usersRepo)
 	usersHandler := users.NewHandler(usersService)
 	users.RegisterRoutes(router, usersHandler, cfg.JWTSecret)
+
+	committeesRepo := committees.NewRepository(dbpool)
+	committeesService := committees.NewService(committeesRepo)
+	committeesHandler := committees.NewHandler(committeesService)
+	committees.RegisterRoutes(router, committeesHandler, cfg.JWTSecret)
 
 	router.GET("/api/health", func(c *gin.Context) {
 		err := dbpool.Ping(context.Background())
