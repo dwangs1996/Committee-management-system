@@ -63,6 +63,15 @@
   margin-top: 0;
 }
 
+.clickable-card {
+  cursor: pointer;
+}
+
+.clickable-card:hover {
+  border-color: #1f2937;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
 @media (max-width: 800px) {
   .dashboard-header {
     flex-direction: column;
