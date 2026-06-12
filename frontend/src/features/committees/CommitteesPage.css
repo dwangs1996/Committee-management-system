@@ -1,0 +1,141 @@
+.committees-page {
+  min-height: 100vh;
+  background: #f4f6f8;
+  font-family: Arial, sans-serif;
+}
+
+.committees-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 40px;
+  background: #1f2937;
+  color: white;
+}
+
+.committees-header h1 {
+  margin: 0 0 6px 0;
+}
+
+.committees-header p {
+  margin: 0;
+}
+
+.committees-header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.committees-header button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background: white;
+  color: #1f2937;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.committees-card {
+  max-width: 1100px;
+  margin: 32px auto;
+  padding: 24px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.committees-error {
+  color: red;
+  font-weight: bold;
+}
+
+.committees-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.committees-table th,
+.committees-table td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.committees-table th {
+  background: #f9fafb;
+}
+
+.create-committee-form {
+  max-width: 700px;
+  margin: 32px auto 0 auto;
+  padding: 24px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.create-committee-form h2 {
+  margin-top: 0;
+}
+
+.create-committee-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.create-committee-form label {
+  font-weight: bold;
+}
+
+.create-committee-form input,
+.create-committee-form select,
+.create-committee-form textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: Arial, sans-serif;
+}
+
+.create-committee-form textarea {
+  min-height: 80px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.form-actions button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #1f2937;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.form-actions button[type="button"] {
+  background: #6b7280;
+}
+
+@media (max-width: 800px) {
+  .committees-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .committees-header-actions {
+    flex-direction: column;
+  }
+
+  .committees-card,
+  .create-committee-form {
+    margin: 24px 16px;
+  }
+}

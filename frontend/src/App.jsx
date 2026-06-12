@@ -2,6 +2,7 @@ import { useState } from "react";
 import LoginPage from "./features/auth/LoginPage";
 import DashboardPage from "./features/dashboard/DashboardPage";
 import UsersPage from "./features/users/UsersPage";
+import CommitteesPage from "./features/committees/CommitteesPage";
 
 function App() {
   const [user, setUser] = useState(() => {
@@ -36,11 +37,16 @@ function App() {
     return <UsersPage onBack={() => setCurrentPage("dashboard")} />;
   }
 
+  if (currentPage === "committees") {
+  return <CommitteesPage onBack={() => setCurrentPage("dashboard")} />;
+  }
+
   return (
     <DashboardPage
       user={user}
       onLogout={handleLogout}
       onOpenUsers={() => setCurrentPage("users")}
+      onOpenCommittees={() => setCurrentPage("committees")}
     />
   );
 }
