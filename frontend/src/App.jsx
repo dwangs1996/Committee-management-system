@@ -3,6 +3,7 @@ import LoginPage from "./features/auth/LoginPage";
 import DashboardPage from "./features/dashboard/DashboardPage";
 import UsersPage from "./features/users/UsersPage";
 import CommitteesPage from "./features/committees/CommitteesPage";
+import CommitteeDetailsPage from "./features/committees/CommitteeDetailsPage";
 
 function App() {
   const [user, setUser] = useState(() => {
@@ -16,6 +17,7 @@ function App() {
   });
 
   const [currentPage, setCurrentPage] = useState("dashboard");
+  const [selectedCommittee, setSelectedCommittee] = useState(null);
 
   function handleLoginSuccess(loggedInUser) {
     setUser(loggedInUser);
@@ -27,6 +29,7 @@ function App() {
     localStorage.removeItem("cms_user");
     setUser(null);
     setCurrentPage("dashboard");
+    setSelectedCommittee(null);
   }
 
   if (!user) {
@@ -38,8 +41,25 @@ function App() {
   }
 
   if (currentPage === "committees") {
-  return <CommitteesPage onBack={() => setCurrentPage("dashboard")} />;
-  }
+  return (
+    <CommitteesPage
+      onBack={() => setCurrentPage("dashboard")}
+      onOpenCommittee={(committee) => {
+        setSelectedCommittee(committee);
+        setCurrentPage("committee-details");
+      }}
+    />
+  );
+}
+
+if (currentPage === "committee-details" && selectedCommittee) {
+  return (
+    <CommitteeDetailsPage
+      committee={selectedCommittee}
+      onBack={() => setCurrentPage("committees")}
+    />
+  );
+}
 
   return (
     <DashboardPage

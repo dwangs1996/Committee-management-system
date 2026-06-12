@@ -123,6 +123,14 @@
   background: #6b7280;
 }
 
+.clickable-row {
+  cursor: pointer;
+}
+
+.clickable-row:hover {
+  background: #f3f4f6;
+}
+
 @media (max-width: 800px) {
   .committees-header {
     flex-direction: column;

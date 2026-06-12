@@ -3,7 +3,7 @@ import { getCommittees } from "./committeesApi";
 import CreateCommitteeForm from "./CreateCommitteeForm";
 import "./CommitteesPage.css";
 
-function CommitteesPage({ onBack }) {
+function CommitteesPage({ onBack, onOpenCommittee }) {
   const [committees, setCommittees] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -78,7 +78,7 @@ function CommitteesPage({ onBack }) {
 
             <tbody>
               {committees.map((committee) => (
-                <tr key={committee.id}>
+                <tr key={committee.id} className="clickable-row" onClick={() => onOpenCommittee(committee)}>
                   <td>{committee.id}</td>
                   <td>{committee.name}</td>
                   <td>{committee.committee_type}</td>

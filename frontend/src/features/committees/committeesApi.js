@@ -39,3 +39,49 @@ export async function createCommittee(committeeData) {
 
   return data.committee;
 }
+
+export async function getCommitteeMembers(committeeId) {
+  const token = localStorage.getItem("cms_token");
+
+  const response = await fetch(
+    `${API_BASE_URL}/api/committees/${committeeId}/members`,
+    {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to load committee members");
+  }
+
+  return data.members;
+}
+
+export async function addCommitteeMember(committeeId, memberData) {
+  const token = localStorage.getItem("cms_token");
+
+  const response = await fetch(
+    `${API_BASE_URL}/api/committees/${committeeId}/members`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(memberData),
+    }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to add committee member");
+  }
+
+  return data.member;
+}
