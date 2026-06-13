@@ -131,6 +131,42 @@
   background: #f3f4f6;
 }
 
+.add-meeting-form {
+  max-width: 700px;
+  margin: 32px auto 0 auto;
+  padding: 24px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.add-meeting-form h2 {
+  margin-top: 0;
+}
+
+.add-meeting-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.add-meeting-form label {
+  font-weight: bold;
+}
+
+.add-meeting-form input,
+.add-meeting-form select,
+.add-meeting-form textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: Arial, sans-serif;
+}
+
+.add-meeting-form textarea {
+  min-height: 80px;
+}
+
 @media (max-width: 800px) {
   .committees-header {
     flex-direction: column;
