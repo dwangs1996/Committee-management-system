@@ -10,6 +10,7 @@ import (
 	"committee-management-system/backend/internal/committees"
 	"committee-management-system/backend/internal/config"
 	"committee-management-system/backend/internal/database"
+	"committee-management-system/backend/internal/meetings"
 	"committee-management-system/backend/internal/users"
 
 	"github.com/gin-contrib/cors"
@@ -53,6 +54,11 @@ func main() {
 	committeeMembersService := committee_members.NewService(committeeMembersRepo)
 	committeeMembersHandler := committee_members.NewHandler(committeeMembersService)
 	committee_members.RegisterRoutes(router, committeeMembersHandler, cfg.JWTSecret)
+
+	meetingsRepo := meetings.NewRepository(dbpool)
+	meetingsService := meetings.NewService(meetingsRepo)
+	meetingsHandler := meetings.NewHandler(meetingsService)
+	meetings.RegisterRoutes(router, meetingsHandler, cfg.JWTSecret)
 
 	router.GET("/api/health", func(c *gin.Context) {
 		err := dbpool.Ping(context.Background())

@@ -1,0 +1,84 @@
+package meetings
+
+import (
+	"net/http"
+	"strconv"
+
+	"github.com/gin-gonic/gin"
+)
+
+type Handler struct {
+	Service *Service
+}
+
+func NewHandler(service *Service) *Handler {
+	return &Handler{Service: service}
+}
+
+func (h *Handler) CreateMeeting(c *gin.Context) {
+	committeeIDText := c.Param("committeeId")
+
+	committeeID, err := strconv.Atoi(committeeIDText)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"message": "Invalid committee ID",
+		})
+		return
+	}
+
+	var req CreateMeetingRequest
+
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"message": "Invalid request",
+			"error":   err.Error(),
+		})
+		return
+	}
+
+	var createdBy *int
+
+	userIDValue, exists := c.Get("user_id")
+	if exists {
+		if userID, ok := userIDValue.(int); ok {
+			createdBy = &userID
+		}
+	}
+
+	meeting, err := h.Service.CreateMeeting(c.Request.Context(), committeeID, req, createdBy)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"message": err.Error(),
+		})
+		return
+	}
+
+	c.JSON(http.StatusCreated, gin.H{
+		"message": "Meeting created successfully",
+		"meeting": meeting,
+	})
+}
+
+func (h *Handler) GetMeetingsByCommitteeID(c *gin.Context) {
+	committeeIDText := c.Param("committeeId")
+
+	committeeID, err := strconv.Atoi(committeeIDText)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"message": "Invalid committee ID",
+		})
+		return
+	}
+
+	meetings, err := h.Service.GetMeetingsByCommitteeID(c.Request.Context(), committeeID)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"message": err.Error(),
+		})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"meetings": meetings,
+	})
+}
