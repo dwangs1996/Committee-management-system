@@ -5,6 +5,7 @@ import (
 	"log"
 	"net/http"
 
+	"committee-management-system/backend/internal/action_items"
 	"committee-management-system/backend/internal/auth"
 	"committee-management-system/backend/internal/committee_members"
 	"committee-management-system/backend/internal/committees"
@@ -71,6 +72,11 @@ func main() {
 	meetingDecisionsService := meeting_decisions.NewService(meetingDecisionsRepo)
 	meetingDecisionsHandler := meeting_decisions.NewHandler(meetingDecisionsService)
 	meeting_decisions.RegisterRoutes(router, meetingDecisionsHandler, cfg.JWTSecret)
+
+	actionItemsRepo := action_items.NewRepository(dbpool)
+	actionItemsService := action_items.NewService(actionItemsRepo)
+	actionItemsHandler := action_items.NewHandler(actionItemsService)
+	action_items.RegisterRoutes(router, actionItemsHandler, cfg.JWTSecret)
 
 	router.GET("/api/health", func(c *gin.Context) {
 		err := dbpool.Ping(context.Background())
