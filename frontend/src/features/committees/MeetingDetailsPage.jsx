@@ -1,13 +1,17 @@
 import { useEffect, useState } from "react";
 import {
   createMeetingAgenda,
+  createMeetingDecision,
   getMeetingAgendas,
+  getMeetingDecisions,
 } from "./committeesApi";
 import AddAgendaForm from "./AddAgendaForm";
+import AddDecisionForm from "./AddDecisionForm";
 import "./CommitteesPage.css";
 
 function MeetingDetailsPage({ meeting, onBack }) {
   const [agendas, setAgendas] = useState([]);
+  const [decisions, setDecisions] = useState([]);
   const [error, setError] = useState("");
 
   async function loadAgendas() {
@@ -20,8 +24,19 @@ function MeetingDetailsPage({ meeting, onBack }) {
     }
   }
 
+  async function loadDecisions() {
+    try {
+      setError("");
+      const data = await getMeetingDecisions(meeting.id);
+      setDecisions(data);
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
   useEffect(() => {
     loadAgendas();
+    loadDecisions();
   }, [meeting.id]);
 
   async function handleCreateAgenda(agendaData) {
@@ -29,6 +44,17 @@ function MeetingDetailsPage({ meeting, onBack }) {
       setError("");
       await createMeetingAgenda(meeting.id, agendaData);
       await loadAgendas();
+    } catch (err) {
+      setError(err.message);
+      alert(err.message);
+    }
+  }
+
+  async function handleCreateDecision(decisionData) {
+    try {
+      setError("");
+      await createMeetingDecision(meeting.id, decisionData);
+      await loadDecisions();
     } catch (err) {
       setError(err.message);
       alert(err.message);
@@ -54,6 +80,7 @@ function MeetingDetailsPage({ meeting, onBack }) {
       {error && <p className="error-message">{error}</p>}
 
       <AddAgendaForm onCreateAgenda={handleCreateAgenda} />
+      <AddDecisionForm onCreateDecision={handleCreateDecision} />
 
       <section className="committees-list">
         <h2>Agenda Items</h2>
@@ -78,6 +105,42 @@ function MeetingDetailsPage({ meeting, onBack }) {
                   <td>{agenda.title}</td>
                   <td>{agenda.description || "-"}</td>
                   <td>{agenda.status}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </section>
+
+      <section className="committees-list">
+        <h2>Decisions / Resolutions</h2>
+
+        {decisions.length === 0 ? (
+          <p>No decisions added yet.</p>
+        ) : (
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Responsible User ID</th>
+                <th>Due Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {decisions.map((decision) => (
+                <tr key={decision.id}>
+                  <td>{decision.title}</td>
+                  <td>{decision.description || "-"}</td>
+                  <td>{decision.responsible_user_id || "-"}</td>
+                  <td>
+                    {decision.due_date
+                      ? decision.due_date.substring(0, 10)
+                      : "-"}
+                  </td>
+                  <td>{decision.status}</td>
                 </tr>
               ))}
             </tbody>

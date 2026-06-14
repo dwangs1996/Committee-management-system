@@ -171,3 +171,43 @@ export async function createMeetingAgenda(meetingId, agendaData) {
 
   return data.agenda;
 }
+
+export async function getMeetingDecisions(meetingId) {
+  const token = localStorage.getItem("cms_token");
+
+  const response = await fetch(`${API_BASE_URL}/api/meetings/${meetingId}/decisions`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to load meeting decisions");
+  }
+
+  return data.decisions;
+}
+
+export async function createMeetingDecision(meetingId, decisionData) {
+  const token = localStorage.getItem("cms_token");
+
+  const response = await fetch(`${API_BASE_URL}/api/meetings/${meetingId}/decisions`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(decisionData),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to create decision");
+  }
+
+  return data.decision;
+}
