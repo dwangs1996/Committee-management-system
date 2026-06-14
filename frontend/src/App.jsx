@@ -4,6 +4,7 @@ import DashboardPage from "./features/dashboard/DashboardPage";
 import UsersPage from "./features/users/UsersPage";
 import CommitteesPage from "./features/committees/CommitteesPage";
 import CommitteeDetailsPage from "./features/committees/CommitteeDetailsPage";
+import MeetingDetailsPage from "./features/committees/MeetingDetailsPage";
 
 function App() {
   const [user, setUser] = useState(() => {
@@ -18,6 +19,7 @@ function App() {
 
   const [currentPage, setCurrentPage] = useState("dashboard");
   const [selectedCommittee, setSelectedCommittee] = useState(null);
+  const [selectedMeeting, setSelectedMeeting] = useState(null);
 
   function handleLoginSuccess(loggedInUser) {
     setUser(loggedInUser);
@@ -40,26 +42,39 @@ function App() {
     return <UsersPage onBack={() => setCurrentPage("dashboard")} />;
   }
 
-  if (currentPage === "committees") {
+  if (currentPage === "meeting-details" && selectedMeeting) {
   return (
-    <CommitteesPage
-      onBack={() => setCurrentPage("dashboard")}
-      onOpenCommittee={(committee) => {
-        setSelectedCommittee(committee);
-        setCurrentPage("committee-details");
-      }}
+    <MeetingDetailsPage
+      meeting={selectedMeeting}
+      onBack={() => setCurrentPage("committee-details")}
     />
   );
 }
 
-if (currentPage === "committee-details" && selectedCommittee) {
-  return (
-    <CommitteeDetailsPage
-      committee={selectedCommittee}
-      onBack={() => setCurrentPage("committees")}
-    />
-  );
-}
+  if (currentPage === "committees") {
+    return (
+      <CommitteesPage
+        onBack={() => setCurrentPage("dashboard")}
+        onOpenCommittee={(committee) => {
+          setSelectedCommittee(committee);
+          setCurrentPage("committee-details");
+        }}
+      />
+    );
+  }
+
+  if (currentPage === "committee-details" && selectedCommittee) {
+    return (
+      <CommitteeDetailsPage
+        committee={selectedCommittee}
+        onBack={() => setCurrentPage("committees")}
+        onSelectMeeting={(meeting) => {
+          setSelectedMeeting(meeting);
+          setCurrentPage("meeting-details");
+        }}
+      />
+    );
+  }
 
   return (
     <DashboardPage

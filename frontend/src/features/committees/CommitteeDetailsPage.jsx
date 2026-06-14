@@ -5,7 +5,7 @@ import AddCommitteeMemberForm from "./AddCommitteeMemberForm";
 import AddMeetingForm from "./AddMeetingForm";
 import "./CommitteesPage.css";
 
-function CommitteeDetailsPage({ committee, onBack }) {
+function CommitteeDetailsPage({ committee, onBack, onSelectMeeting }) {
   const [members, setMembers] = useState([]);
   const [users, setUsers] = useState([]);
   const [error, setError] = useState("");
@@ -118,7 +118,7 @@ function CommitteeDetailsPage({ committee, onBack }) {
 
             <tbody>
               {meetings.map((meeting) => (
-                <tr key={meeting.id}>
+                <tr key={meeting.id} className="clickable-row" onClick={() => onSelectMeeting(meeting)}>
                   <td>{meeting.title}</td>
                   <td>
                     {meeting.meeting_date

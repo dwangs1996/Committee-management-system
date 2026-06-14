@@ -131,3 +131,43 @@ export async function createCommitteeMeeting(committeeId, meetingData) {
 
   return data.meeting;
 }
+
+export async function getMeetingAgendas(meetingId) {
+  const token = localStorage.getItem("cms_token");
+
+  const response = await fetch(`${API_BASE_URL}/api/meetings/${meetingId}/agendas`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to load meeting agendas");
+  }
+
+  return data.agendas;
+}
+
+export async function createMeetingAgenda(meetingId, agendaData) {
+  const token = localStorage.getItem("cms_token");
+
+  const response = await fetch(`${API_BASE_URL}/api/meetings/${meetingId}/agendas`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(agendaData),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to create agenda item");
+  }
+
+  return data.agenda;
+}
