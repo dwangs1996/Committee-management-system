@@ -241,36 +241,48 @@ function MeetingDetailsPage({ meeting, onBack }) {
       </section>
 
       <section className="committees-list">
-  <h2>Meeting Documents</h2>
+        <h2>Meeting Documents</h2>
 
-  {documents.length === 0 ? (
-    <p>No document records added yet.</p>
-  ) : (
-    <table>
-      <thead>
-        <tr>
-          <th>Title</th>
-          <th>Type</th>
-          <th>File Name</th>
-          <th>File Path</th>
-          <th>Description</th>
-        </tr>
-      </thead>
+        {documents.length === 0 ? (
+          <p>No document records added yet.</p>
+        ) : (
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Type</th>
+                <th>File Name</th>
+                <th>File</th>
+                <th>Description</th>
+              </tr>
+            </thead>
 
-      <tbody>
-        {documents.map((document) => (
-          <tr key={document.id}>
-            <td>{document.title}</td>
-            <td>{document.document_type}</td>
-            <td>{document.file_name || "-"}</td>
-            <td>{document.file_path || "-"}</td>
-            <td>{document.description || "-"}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  )}
-</section>
+            <tbody>
+              {documents.map((document) => (
+                <tr key={document.id}>
+                  <td>{document.title}</td>
+                  <td>{document.document_type}</td>
+                  <td>{document.file_name || "-"}</td>
+                  <td>
+                    {document.file_path ? (
+                      <a
+                        href={`http://localhost:8080/${document.file_path}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Open File
+                      </a>
+                    ) : (
+                      "-"
+                    )}
+                  </td>
+                  <td>{document.description || "-"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </section>
     </main>
   );
 }
