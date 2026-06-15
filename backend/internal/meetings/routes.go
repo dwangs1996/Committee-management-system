@@ -12,4 +12,5 @@ func RegisterRoutes(router *gin.Engine, handler *Handler, jwtSecret string) {
 
 	meetingRoutes.GET("", handler.GetMeetingsByCommitteeID)
 	meetingRoutes.POST("", handler.CreateMeeting)
+	meetingRoutes.GET("/all", handler.GetAllMeetings)
 }

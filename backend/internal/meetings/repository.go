@@ -162,3 +162,49 @@ func (r *Repository) GetMeetingsByCommitteeID(ctx context.Context, committeeID i
 
 	return meetings, nil
 }
+
+func (r *Repository) GetAllMeetings(ctx context.Context) ([]MeetingResponse, error) {
+	query := `
+		SELECT id, committee_id, title, meeting_date, start_time, end_time, venue, status, agenda, minutes_summary, created_by, created_at
+		FROM meetings
+		ORDER BY meeting_date DESC, id DESC
+	`
+
+	rows, err := r.DB.Query(ctx, query)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	meetings := []MeetingResponse{}
+
+	for rows.Next() {
+		var meeting MeetingResponse
+
+		err := rows.Scan(
+			&meeting.ID,
+			&meeting.CommitteeID,
+			&meeting.Title,
+			&meeting.MeetingDate,
+			&meeting.StartTime,
+			&meeting.EndTime,
+			&meeting.Venue,
+			&meeting.Status,
+			&meeting.Agenda,
+			&meeting.MinutesSummary,
+			&meeting.CreatedBy,
+			&meeting.CreatedAt,
+		)
+		if err != nil {
+			return nil, err
+		}
+
+		meetings = append(meetings, meeting)
+	}
+
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	return meetings, nil
+}

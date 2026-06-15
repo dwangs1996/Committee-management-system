@@ -82,3 +82,17 @@ func (h *Handler) GetMeetingsByCommitteeID(c *gin.Context) {
 		"meetings": meetings,
 	})
 }
+
+func (h *Handler) GetAllMeetings(c *gin.Context) {
+	meetings, err := h.Service.GetAllMeetings(c.Request.Context())
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"message": err.Error(),
+		})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"meetings": meetings,
+	})
+}

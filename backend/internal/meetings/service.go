@@ -36,3 +36,7 @@ func (s *Service) GetMeetingsByCommitteeID(ctx context.Context, committeeID int)
 
 	return s.Repo.GetMeetingsByCommitteeID(ctx, committeeID)
 }
+
+func (s *Service) GetAllMeetings(ctx context.Context) ([]MeetingResponse, error) {
+	return s.Repo.GetAllMeetings(ctx)
+}
