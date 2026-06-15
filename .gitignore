@@ -16,3 +16,7 @@ backend/uploads/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Uploaded meeting documents
+backend/uploads/*
+!backend/uploads/.gitkeep

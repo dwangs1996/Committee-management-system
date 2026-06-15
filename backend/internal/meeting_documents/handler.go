@@ -1,8 +1,12 @@
 package meeting_documents
 
 import (
+	"fmt"
 	"net/http"
+	"os"
+	"path/filepath"
 	"strconv"
+	"time"
 
 	"github.com/gin-gonic/gin"
 )
@@ -35,14 +39,58 @@ func (h *Handler) CreateDocument(c *gin.Context) {
 		}
 	}
 
-	var req CreateMeetingDocumentRequest
+	title := c.PostForm("title")
+	documentType := c.PostForm("document_type")
+	description := c.PostForm("description")
 
-	if err := c.ShouldBindJSON(&req); err != nil {
+	if title == "" {
 		c.JSON(http.StatusBadRequest, gin.H{
-			"message": "Invalid request",
-			"error":   err.Error(),
+			"message": "document title is required",
 		})
 		return
+	}
+
+	if documentType == "" {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"message": "document type is required",
+		})
+		return
+	}
+
+	file, err := c.FormFile("file")
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"message": "file is required",
+		})
+		return
+	}
+
+	uploadDir := "uploads"
+
+	if err := os.MkdirAll(uploadDir, os.ModePerm); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"message": "failed to create uploads folder",
+		})
+		return
+	}
+
+	originalFileName := filepath.Base(file.Filename)
+	savedFileName := fmt.Sprintf("%d_%s", time.Now().UnixNano(), originalFileName)
+	filePath := filepath.Join(uploadDir, savedFileName)
+
+	if err := c.SaveUploadedFile(file, filePath); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"message": "failed to save uploaded file",
+		})
+		return
+	}
+
+	req := CreateMeetingDocumentRequest{
+		Title:        title,
+		DocumentType: documentType,
+		FileName:     originalFileName,
+		FilePath:     filePath,
+		Description:  description,
 	}
 
 	document, err := h.Service.CreateDocument(c.Request.Context(), meetingID, uploadedBy, req)
@@ -54,7 +102,7 @@ func (h *Handler) CreateDocument(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusCreated, gin.H{
-		"message":  "Document record created successfully",
+		"message":  "Document uploaded successfully",
 		"document": document,
 	})
 }
