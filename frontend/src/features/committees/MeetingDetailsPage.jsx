@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import {
+  createMeetingActionItem,
+  getMeetingActionItems,
   createMeetingAgenda,
   createMeetingDecision,
   getMeetingAgendas,
@@ -7,11 +9,13 @@ import {
 } from "./committeesApi";
 import AddAgendaForm from "./AddAgendaForm";
 import AddDecisionForm from "./AddDecisionForm";
+import AddActionItemForm from "./AddActionItemForm";
 import "./CommitteesPage.css";
 
 function MeetingDetailsPage({ meeting, onBack }) {
   const [agendas, setAgendas] = useState([]);
   const [decisions, setDecisions] = useState([]);
+  const [actionItems, setActionItems] = useState([]);
   const [error, setError] = useState("");
 
   async function loadAgendas() {
@@ -34,9 +38,20 @@ function MeetingDetailsPage({ meeting, onBack }) {
     }
   }
 
+  async function loadActionItems() {
+    try {
+      setError("");
+      const data = await getMeetingActionItems(meeting.id);
+      setActionItems(data);
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
   useEffect(() => {
     loadAgendas();
     loadDecisions();
+    loadActionItems();
   }, [meeting.id]);
 
   async function handleCreateAgenda(agendaData) {
@@ -55,6 +70,17 @@ function MeetingDetailsPage({ meeting, onBack }) {
       setError("");
       await createMeetingDecision(meeting.id, decisionData);
       await loadDecisions();
+    } catch (err) {
+      setError(err.message);
+      alert(err.message);
+    }
+  }
+
+  async function handleCreateActionItem(actionItemData) {
+    try {
+      setError("");
+      await createMeetingActionItem(meeting.id, actionItemData);
+      await loadActionItems();
     } catch (err) {
       setError(err.message);
       alert(err.message);
@@ -81,6 +107,7 @@ function MeetingDetailsPage({ meeting, onBack }) {
 
       <AddAgendaForm onCreateAgenda={handleCreateAgenda} />
       <AddDecisionForm onCreateDecision={handleCreateDecision} />
+      <AddActionItemForm onCreateActionItem={handleCreateActionItem} />
 
       <section className="committees-list">
         <h2>Agenda Items</h2>
@@ -141,6 +168,44 @@ function MeetingDetailsPage({ meeting, onBack }) {
                       : "-"}
                   </td>
                   <td>{decision.status}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </section>
+
+      <section className="committees-list">
+        <h2>Action Items</h2>
+
+        {actionItems.length === 0 ? (
+          <p>No action items added yet.</p>
+        ) : (
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Decision ID</th>
+                <th>Assigned User ID</th>
+                <th>Due Date</th>
+                <th>Priority</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {actionItems.map((item) => (
+                <tr key={item.id}>
+                  <td>{item.title}</td>
+                  <td>{item.description || "-"}</td>
+                  <td>{item.decision_id || "-"}</td>
+                  <td>{item.assigned_user_id || "-"}</td>
+                  <td>
+                    {item.due_date ? item.due_date.substring(0, 10) : "-"}
+                  </td>
+                  <td>{item.priority}</td>
+                  <td>{item.status}</td>
                 </tr>
               ))}
             </tbody>

@@ -211,3 +211,43 @@ export async function createMeetingDecision(meetingId, decisionData) {
 
   return data.decision;
 }
+
+export async function getMeetingActionItems(meetingId) {
+  const token = localStorage.getItem("cms_token");
+
+  const response = await fetch(`${API_BASE_URL}/api/meetings/${meetingId}/action-items`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to load action items");
+  }
+
+  return data.action_items;
+}
+
+export async function createMeetingActionItem(meetingId, actionItemData) {
+  const token = localStorage.getItem("cms_token");
+
+  const response = await fetch(`${API_BASE_URL}/api/meetings/${meetingId}/action-items`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(actionItemData),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to create action item");
+  }
+
+  return data.action_item;
+}
