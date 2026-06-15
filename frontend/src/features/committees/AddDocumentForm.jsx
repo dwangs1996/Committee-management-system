@@ -4,11 +4,10 @@ function AddDocumentForm({ onCreateDocument }) {
   const [formData, setFormData] = useState({
     title: "",
     document_type: "Agenda",
-    file_name: "",
-    file_path: "",
     description: "",
   });
 
+  const [selectedFile, setSelectedFile] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   function handleChange(event) {
@@ -18,6 +17,10 @@ function AddDocumentForm({ onCreateDocument }) {
       ...formData,
       [name]: value,
     });
+  }
+
+  function handleFileChange(event) {
+    setSelectedFile(event.target.files[0]);
   }
 
   async function handleSubmit(event) {
@@ -33,18 +36,30 @@ function AddDocumentForm({ onCreateDocument }) {
       return;
     }
 
+    if (!selectedFile) {
+      alert("Please choose a file to upload");
+      return;
+    }
+
+    const uploadData = new FormData();
+    uploadData.append("title", formData.title);
+    uploadData.append("document_type", formData.document_type);
+    uploadData.append("description", formData.description);
+    uploadData.append("file", selectedFile);
+
     setIsSubmitting(true);
 
     try {
-      await onCreateDocument(formData);
+      await onCreateDocument(uploadData);
 
       setFormData({
         title: "",
         document_type: "Agenda",
-        file_name: "",
-        file_path: "",
         description: "",
       });
+
+      setSelectedFile(null);
+      event.target.reset();
     } finally {
       setIsSubmitting(false);
     }
@@ -52,7 +67,7 @@ function AddDocumentForm({ onCreateDocument }) {
 
   return (
     <form className="committee-form" onSubmit={handleSubmit}>
-      <h3>Add Document Record</h3>
+      <h3>Upload Meeting Document</h3>
 
       <label>
         Title
@@ -82,28 +97,6 @@ function AddDocumentForm({ onCreateDocument }) {
       </label>
 
       <label>
-        File Name
-        <input
-          type="text"
-          name="file_name"
-          value={formData.file_name}
-          onChange={handleChange}
-          placeholder="Example: agenda-meeting-1.pdf"
-        />
-      </label>
-
-      <label>
-        File Path
-        <input
-          type="text"
-          name="file_path"
-          value={formData.file_path}
-          onChange={handleChange}
-          placeholder="Example: uploads/agenda-meeting-1.pdf"
-        />
-      </label>
-
-      <label>
         Description
         <textarea
           name="description"
@@ -113,8 +106,13 @@ function AddDocumentForm({ onCreateDocument }) {
         />
       </label>
 
+      <label>
+        File
+        <input type="file" name="file" onChange={handleFileChange} />
+      </label>
+
       <button type="submit" disabled={isSubmitting}>
-        {isSubmitting ? "Adding..." : "Add Document Record"}
+        {isSubmitting ? "Uploading..." : "Upload Document"}
       </button>
     </form>
   );

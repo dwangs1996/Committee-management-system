@@ -271,22 +271,21 @@ export async function getMeetingDocuments(meetingId) {
   return data.documents;
 }
 
-export async function createMeetingDocument(meetingId, documentData) {
+export async function createMeetingDocument(meetingId, documentFormData) {
   const token = localStorage.getItem("cms_token");
 
   const response = await fetch(`${API_BASE_URL}/api/meetings/${meetingId}/documents`, {
     method: "POST",
     headers: {
-      "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
     },
-    body: JSON.stringify(documentData),
+    body: documentFormData,
   });
 
   const data = await response.json();
 
   if (!response.ok) {
-    throw new Error(data.message || "Failed to create document record");
+    throw new Error(data.message || "Failed to upload document");
   }
 
   return data.document;
