@@ -251,3 +251,43 @@ export async function createMeetingActionItem(meetingId, actionItemData) {
 
   return data.action_item;
 }
+
+export async function getMeetingDocuments(meetingId) {
+  const token = localStorage.getItem("cms_token");
+
+  const response = await fetch(`${API_BASE_URL}/api/meetings/${meetingId}/documents`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to load meeting documents");
+  }
+
+  return data.documents;
+}
+
+export async function createMeetingDocument(meetingId, documentData) {
+  const token = localStorage.getItem("cms_token");
+
+  const response = await fetch(`${API_BASE_URL}/api/meetings/${meetingId}/documents`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(documentData),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to create document record");
+  }
+
+  return data.document;
+}

@@ -6,16 +6,20 @@ import {
   createMeetingDecision,
   getMeetingAgendas,
   getMeetingDecisions,
+  createMeetingDocument,
+  getMeetingDocuments,
 } from "./committeesApi";
 import AddAgendaForm from "./AddAgendaForm";
 import AddDecisionForm from "./AddDecisionForm";
 import AddActionItemForm from "./AddActionItemForm";
+import AddDocumentForm from "./AddDocumentForm";
 import "./CommitteesPage.css";
 
 function MeetingDetailsPage({ meeting, onBack }) {
   const [agendas, setAgendas] = useState([]);
   const [decisions, setDecisions] = useState([]);
   const [actionItems, setActionItems] = useState([]);
+  const [documents, setDocuments] = useState([]);
   const [error, setError] = useState("");
 
   async function loadAgendas() {
@@ -48,10 +52,21 @@ function MeetingDetailsPage({ meeting, onBack }) {
     }
   }
 
+  async function loadDocuments() {
+    try {
+      setError("");
+      const data = await getMeetingDocuments(meeting.id);
+      setDocuments(data);
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
   useEffect(() => {
     loadAgendas();
     loadDecisions();
     loadActionItems();
+    loadDocuments();
   }, [meeting.id]);
 
   async function handleCreateAgenda(agendaData) {
@@ -87,6 +102,17 @@ function MeetingDetailsPage({ meeting, onBack }) {
     }
   }
 
+  async function handleCreateDocument(documentData) {
+    try {
+      setError("");
+      await createMeetingDocument(meeting.id, documentData);
+      await loadDocuments();
+    } catch (err) {
+      setError(err.message);
+      alert(err.message);
+    }
+  }
+
   return (
     <main className="committees-page">
       <div className="committees-header">
@@ -108,6 +134,7 @@ function MeetingDetailsPage({ meeting, onBack }) {
       <AddAgendaForm onCreateAgenda={handleCreateAgenda} />
       <AddDecisionForm onCreateDecision={handleCreateDecision} />
       <AddActionItemForm onCreateActionItem={handleCreateActionItem} />
+      <AddDocumentForm onCreateDocument={handleCreateDocument} />
 
       <section className="committees-list">
         <h2>Agenda Items</h2>
@@ -212,6 +239,38 @@ function MeetingDetailsPage({ meeting, onBack }) {
           </table>
         )}
       </section>
+
+      <section className="committees-list">
+  <h2>Meeting Documents</h2>
+
+  {documents.length === 0 ? (
+    <p>No document records added yet.</p>
+  ) : (
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Type</th>
+          <th>File Name</th>
+          <th>File Path</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {documents.map((document) => (
+          <tr key={document.id}>
+            <td>{document.title}</td>
+            <td>{document.document_type}</td>
+            <td>{document.file_name || "-"}</td>
+            <td>{document.file_path || "-"}</td>
+            <td>{document.description || "-"}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )}
+</section>
     </main>
   );
 }
