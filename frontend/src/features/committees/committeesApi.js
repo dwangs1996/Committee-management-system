@@ -309,3 +309,22 @@ export async function getAllMeetings() {
 
   return data.meetings;
 }
+
+export async function getAllActionItems() {
+  const token = localStorage.getItem("cms_token");
+
+  const response = await fetch(`${API_BASE_URL}/api/meetings/1/action-items/all`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to load action items");
+  }
+
+  return data.action_items;
+}

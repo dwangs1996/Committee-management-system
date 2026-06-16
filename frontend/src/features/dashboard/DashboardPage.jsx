@@ -1,6 +1,12 @@
 import "./DashboardPage.css";
 
-function DashboardPage({ user, onLogout, onOpenUsers, onOpenCommittees, onNavigate }) {
+function DashboardPage({
+  user,
+  onLogout,
+  onOpenUsers,
+  onOpenCommittees,
+  onNavigate,
+}) {
   return (
     <main className="dashboard-page">
       <header className="dashboard-header">
@@ -45,9 +51,9 @@ function DashboardPage({ user, onLogout, onOpenUsers, onOpenCommittees, onNaviga
           <p>View all committee meetings</p>
         </div>
 
-        <div className="summary-card">
-          <h3>Actions</h3>
-          <p>Coming soon</p>
+        <div className="dashboard-card" onClick={() => onNavigate("actions")}>
+          <h2>Actions</h2>
+          <p>Track all action items</p>
         </div>
 
         <div className="summary-card">
