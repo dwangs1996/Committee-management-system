@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getAllActionItems } from "./committeesApi";
+import { getAllActionItems, updateActionItemStatus } from "./committeesApi";
 import "./CommitteesPage.css";
 
 function ActionItemsPage({ onBack }) {
@@ -13,6 +13,17 @@ function ActionItemsPage({ onBack }) {
       setActionItems(data);
     } catch (err) {
       setError(err.message);
+    }
+  }
+
+  async function handleStatusChange(item, newStatus) {
+    try {
+      setError("");
+      await updateActionItemStatus(item.meeting_id, item.id, newStatus);
+      await loadActionItems();
+    } catch (err) {
+      setError(err.message);
+      alert(err.message);
     }
   }
 
@@ -61,9 +72,23 @@ function ActionItemsPage({ onBack }) {
                   <td>{item.meeting_id}</td>
                   <td>{item.description || "-"}</td>
                   <td>{item.assigned_user_id || "-"}</td>
-                  <td>{item.due_date ? item.due_date.substring(0, 10) : "-"}</td>
+                  <td>
+                    {item.due_date ? item.due_date.substring(0, 10) : "-"}
+                  </td>
                   <td>{item.priority}</td>
-                  <td>{item.status}</td>
+                  <td>
+                    <select
+                      value={item.status}
+                      onChange={(event) =>
+                        handleStatusChange(item, event.target.value)
+                      }
+                    >
+                      <option value="Open">Open</option>
+                      <option value="In Progress">In Progress</option>
+                      <option value="Completed">Completed</option>
+                      <option value="Deferred">Deferred</option>
+                    </select>
+                  </td>
                 </tr>
               ))}
             </tbody>

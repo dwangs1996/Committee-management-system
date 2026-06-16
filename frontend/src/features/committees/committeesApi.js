@@ -328,3 +328,27 @@ export async function getAllActionItems() {
 
   return data.action_items;
 }
+
+export async function updateActionItemStatus(meetingId, actionItemId, status) {
+  const token = localStorage.getItem("cms_token");
+
+  const response = await fetch(
+    `${API_BASE_URL}/api/meetings/${meetingId}/action-items/${actionItemId}/status`,
+    {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ status }),
+    }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to update action item status");
+  }
+
+  return data.action_item;
+}
