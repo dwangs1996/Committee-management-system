@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { getDashboardSummary } from "./dashboardApi";
 import "./DashboardPage.css";
 
 function DashboardPage({
@@ -7,6 +9,23 @@ function DashboardPage({
   onOpenCommittees,
   onNavigate,
 }) {
+  const [summary, setSummary] = useState(null);
+  const [summaryError, setSummaryError] = useState("");
+
+  useEffect(() => {
+    async function loadSummary() {
+      try {
+        setSummaryError("");
+        const data = await getDashboardSummary();
+        setSummary(data);
+      } catch (err) {
+        setSummaryError(err.message);
+      }
+    }
+
+    loadSummary();
+  }, []);
+
   return (
     <main className="dashboard-page">
       <header className="dashboard-header">
@@ -35,6 +54,30 @@ function DashboardPage({
         </div>
       </section>
 
+      {summaryError && <p className="error-message">{summaryError}</p>}
+
+      <section className="dashboard-grid">
+        <div className="summary-card">
+          <h3>Total Committees</h3>
+          <p>{summary ? summary.total_committees : "..."}</p>
+        </div>
+
+        <div className="summary-card">
+          <h3>Total Meetings</h3>
+          <p>{summary ? summary.total_meetings : "..."}</p>
+        </div>
+
+        <div className="summary-card">
+          <h3>Open Action Items</h3>
+          <p>{summary ? summary.open_action_items : "..."}</p>
+        </div>
+
+        <div className="summary-card">
+          <h3>Uploaded Documents</h3>
+          <p>{summary ? summary.uploaded_documents : "..."}</p>
+        </div>
+      </section>
+
       <section className="dashboard-grid">
         <div className="summary-card clickable-card" onClick={onOpenUsers}>
           <h3>Users</h3>
@@ -46,13 +89,13 @@ function DashboardPage({
           <p>Create and view committees</p>
         </div>
 
-        <div className="dashboard-card" onClick={() => onNavigate("meetings")}>
-          <h2>Meetings</h2>
+        <div className="summary-card clickable-card" onClick={() => onNavigate("meetings")}>
+          <h3>Meetings</h3>
           <p>View all committee meetings</p>
         </div>
 
-        <div className="dashboard-card" onClick={() => onNavigate("actions")}>
-          <h2>Actions</h2>
+        <div className="summary-card clickable-card" onClick={() => onNavigate("actions")}>
+          <h3>Actions</h3>
           <p>Track all action items</p>
         </div>
 
