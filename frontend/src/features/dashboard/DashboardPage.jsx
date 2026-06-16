@@ -1,6 +1,6 @@
 import "./DashboardPage.css";
 
-function DashboardPage({ user, onLogout, onOpenUsers, onOpenCommittees }) {
+function DashboardPage({ user, onLogout, onOpenUsers, onOpenCommittees, onNavigate }) {
   return (
     <main className="dashboard-page">
       <header className="dashboard-header">
@@ -31,18 +31,18 @@ function DashboardPage({ user, onLogout, onOpenUsers, onOpenCommittees }) {
 
       <section className="dashboard-grid">
         <div className="summary-card clickable-card" onClick={onOpenUsers}>
-            <h3>Users</h3>
-            <p>View system users</p>
+          <h3>Users</h3>
+          <p>View system users</p>
         </div>
 
         <div className="summary-card clickable-card" onClick={onOpenCommittees}>
-            <h3>Committees</h3>
-            <p>Create and view committees</p>
+          <h3>Committees</h3>
+          <p>Create and view committees</p>
         </div>
 
-        <div className="summary-card">
-          <h3>Meetings</h3>
-          <p>Coming soon</p>
+        <div className="dashboard-card" onClick={() => onNavigate("meetings")}>
+          <h2>Meetings</h2>
+          <p>View all committee meetings</p>
         </div>
 
         <div className="summary-card">

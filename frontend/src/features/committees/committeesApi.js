@@ -290,3 +290,22 @@ export async function createMeetingDocument(meetingId, documentFormData) {
 
   return data.document;
 }
+
+export async function getAllMeetings() {
+  const token = localStorage.getItem("cms_token");
+
+  const response = await fetch(`${API_BASE_URL}/api/committees/1/meetings/all`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to load meetings");
+  }
+
+  return data.meetings;
+}

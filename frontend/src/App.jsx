@@ -5,6 +5,7 @@ import UsersPage from "./features/users/UsersPage";
 import CommitteesPage from "./features/committees/CommitteesPage";
 import CommitteeDetailsPage from "./features/committees/CommitteeDetailsPage";
 import MeetingDetailsPage from "./features/committees/MeetingDetailsPage";
+import MeetingsPage from "./features/committees/MeetingsPage";
 
 function App() {
   const [user, setUser] = useState(() => {
@@ -43,13 +44,13 @@ function App() {
   }
 
   if (currentPage === "meeting-details" && selectedMeeting) {
-  return (
-    <MeetingDetailsPage
-      meeting={selectedMeeting}
-      onBack={() => setCurrentPage("committee-details")}
-    />
-  );
-}
+    return (
+      <MeetingDetailsPage
+        meeting={selectedMeeting}
+        onBack={() => setCurrentPage("committee-details")}
+      />
+    );
+  }
 
   if (currentPage === "committees") {
     return (
@@ -76,12 +77,25 @@ function App() {
     );
   }
 
+  if (currentPage === "meetings") {
+    return (
+      <MeetingsPage
+        onBack={() => setCurrentPage("dashboard")}
+        onSelectMeeting={(meeting) => {
+          setSelectedMeeting(meeting);
+          setCurrentPage("meeting-details");
+        }}
+      />
+    );
+  }
+
   return (
     <DashboardPage
       user={user}
       onLogout={handleLogout}
       onOpenUsers={() => setCurrentPage("users")}
       onOpenCommittees={() => setCurrentPage("committees")}
+      onNavigate={setCurrentPage}
     />
   );
 }
