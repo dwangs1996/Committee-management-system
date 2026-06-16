@@ -107,3 +107,57 @@ func (r *Repository) GetActionItemsByMeetingID(ctx context.Context, meetingID in
 
 	return items, nil
 }
+
+func (r *Repository) GetAllActionItems(ctx context.Context) ([]ActionItem, error) {
+	query := `
+		SELECT id, meeting_id, decision_id, title, description, assigned_user_id, due_date, priority, status, created_at, updated_at
+		FROM action_items
+		ORDER BY 
+			CASE 
+				WHEN status = 'Open' THEN 1
+				WHEN status = 'In Progress' THEN 2
+				WHEN status = 'Deferred' THEN 3
+				WHEN status = 'Completed' THEN 4
+				ELSE 5
+			END,
+			due_date ASC NULLS LAST,
+			id DESC
+	`
+
+	rows, err := r.DB.Query(ctx, query)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	items := []ActionItem{}
+
+	for rows.Next() {
+		var item ActionItem
+
+		err := rows.Scan(
+			&item.ID,
+			&item.MeetingID,
+			&item.DecisionID,
+			&item.Title,
+			&item.Description,
+			&item.AssignedUserID,
+			&item.DueDate,
+			&item.Priority,
+			&item.Status,
+			&item.CreatedAt,
+			&item.UpdatedAt,
+		)
+		if err != nil {
+			return nil, err
+		}
+
+		items = append(items, item)
+	}
+
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	return items, nil
+}

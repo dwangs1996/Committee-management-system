@@ -57,3 +57,7 @@ func (s *Service) CreateActionItem(ctx context.Context, meetingID int, req Creat
 func (s *Service) GetActionItemsByMeetingID(ctx context.Context, meetingID int) ([]ActionItem, error) {
 	return s.Repository.GetActionItemsByMeetingID(ctx, meetingID)
 }
+
+func (s *Service) GetAllActionItems(ctx context.Context) ([]ActionItem, error) {
+	return s.Repository.GetAllActionItems(ctx)
+}

@@ -73,3 +73,17 @@ func (h *Handler) GetActionItemsByMeetingID(c *gin.Context) {
 		"action_items": items,
 	})
 }
+
+func (h *Handler) GetAllActionItems(c *gin.Context) {
+	items, err := h.Service.GetAllActionItems(c.Request.Context())
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"message": err.Error(),
+		})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"action_items": items,
+	})
+}
