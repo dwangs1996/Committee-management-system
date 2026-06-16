@@ -25,3 +25,7 @@ type CreateActionItemRequest struct {
 	Priority       string `json:"priority"`
 	Status         string `json:"status"`
 }
+
+type UpdateActionItemStatusRequest struct {
+	Status string `json:"status" binding:"required"`
+}

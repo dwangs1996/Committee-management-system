@@ -161,3 +161,35 @@ func (r *Repository) GetAllActionItems(ctx context.Context) ([]ActionItem, error
 
 	return items, nil
 }
+
+func (r *Repository) UpdateActionItemStatus(ctx context.Context, id int, status string) (*ActionItem, error) {
+	query := `
+		UPDATE action_items
+		SET status = $1,
+		    updated_at = CURRENT_TIMESTAMP
+		WHERE id = $2
+		RETURNING id, meeting_id, decision_id, title, description, assigned_user_id, due_date, priority, status, created_at, updated_at
+	`
+
+	var item ActionItem
+
+	err := r.DB.QueryRow(ctx, query, status, id).Scan(
+		&item.ID,
+		&item.MeetingID,
+		&item.DecisionID,
+		&item.Title,
+		&item.Description,
+		&item.AssignedUserID,
+		&item.DueDate,
+		&item.Priority,
+		&item.Status,
+		&item.CreatedAt,
+		&item.UpdatedAt,
+	)
+
+	if err != nil {
+		return nil, err
+	}
+
+	return &item, nil
+}

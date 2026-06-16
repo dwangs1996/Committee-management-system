@@ -87,3 +87,38 @@ func (h *Handler) GetAllActionItems(c *gin.Context) {
 		"action_items": items,
 	})
 }
+
+func (h *Handler) UpdateActionItemStatus(c *gin.Context) {
+	actionItemIDText := c.Param("actionItemId")
+
+	actionItemID, err := strconv.Atoi(actionItemIDText)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"message": "Invalid action item ID",
+		})
+		return
+	}
+
+	var req UpdateActionItemStatusRequest
+
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"message": "Invalid request",
+			"error":   err.Error(),
+		})
+		return
+	}
+
+	item, err := h.Service.UpdateActionItemStatus(c.Request.Context(), actionItemID, req.Status)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"message": err.Error(),
+		})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message":     "Action item status updated successfully",
+		"action_item": item,
+	})
+}

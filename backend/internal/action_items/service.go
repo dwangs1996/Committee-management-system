@@ -61,3 +61,11 @@ func (s *Service) GetActionItemsByMeetingID(ctx context.Context, meetingID int) 
 func (s *Service) GetAllActionItems(ctx context.Context) ([]ActionItem, error) {
 	return s.Repository.GetAllActionItems(ctx)
 }
+
+func (s *Service) UpdateActionItemStatus(ctx context.Context, id int, status string) (*ActionItem, error) {
+	if status == "" {
+		return nil, errors.New("status is required")
+	}
+
+	return s.Repository.UpdateActionItemStatus(ctx, id, status)
+}

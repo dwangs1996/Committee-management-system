@@ -13,4 +13,5 @@ func RegisterRoutes(router *gin.Engine, handler *Handler, jwtSecret string) {
 	actionItemRoutes.GET("", handler.GetActionItemsByMeetingID)
 	actionItemRoutes.POST("", handler.CreateActionItem)
 	actionItemRoutes.GET("/all", handler.GetAllActionItems)
+	actionItemRoutes.PATCH("/:actionItemId/status", handler.UpdateActionItemStatus)
 }
