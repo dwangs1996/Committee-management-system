@@ -376,3 +376,24 @@ export async function updateMeeting(committeeId, meetingId, meetingData) {
 
   return data.meeting;
 }
+
+export async function updateCommittee(committeeId, committeeData) {
+  const token = localStorage.getItem("cms_token");
+
+  const response = await fetch(`${API_BASE_URL}/api/committees/${committeeId}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(committeeData),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to update committee");
+  }
+
+  return data.committee;
+}

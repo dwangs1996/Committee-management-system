@@ -1,8 +1,13 @@
 import { useEffect, useState } from "react";
 import { getUsers } from "../users/usersApi";
-import { getCommitteeMembers, getCommitteeMeetings } from "./committeesApi";
+import {
+  getCommitteeMembers,
+  getCommitteeMeetings,
+  updateCommittee,
+} from "./committeesApi";
 import AddCommitteeMemberForm from "./AddCommitteeMemberForm";
 import AddMeetingForm from "./AddMeetingForm";
+import EditCommitteeForm from "./EditCommitteeForm";
 import "./CommitteesPage.css";
 
 function CommitteeDetailsPage({ committee, onBack, onSelectMeeting }) {
@@ -36,6 +41,23 @@ function CommitteeDetailsPage({ committee, onBack, onSelectMeeting }) {
     loadData();
   }, [committee.id]);
 
+  async function handleUpdateCommittee(committeeData) {
+    try {
+      setError("");
+      const updatedCommittee = await updateCommittee(
+        committee.id,
+        committeeData,
+      );
+
+      alert("Committee updated successfully");
+
+      Object.assign(committee, updatedCommittee);
+    } catch (err) {
+      setError(err.message);
+      alert(err.message);
+    }
+  }
+
   return (
     <main className="committees-page">
       <header className="committees-header">
@@ -68,6 +90,11 @@ function CommitteeDetailsPage({ committee, onBack, onSelectMeeting }) {
           <strong>Purpose:</strong> {committee.purpose || "-"}
         </p>
       </section>
+
+      <EditCommitteeForm
+        committee={committee}
+        onUpdateCommittee={handleUpdateCommittee}
+      />
 
       {showAddMeetingForm && (
         <AddMeetingForm
@@ -118,7 +145,11 @@ function CommitteeDetailsPage({ committee, onBack, onSelectMeeting }) {
 
             <tbody>
               {meetings.map((meeting) => (
-                <tr key={meeting.id} className="clickable-row" onClick={() => onSelectMeeting(meeting)}>
+                <tr
+                  key={meeting.id}
+                  className="clickable-row"
+                  onClick={() => onSelectMeeting(meeting)}
+                >
                   <td>{meeting.title}</td>
                   <td>
                     {meeting.meeting_date
