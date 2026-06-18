@@ -2,6 +2,7 @@ package committees
 
 import (
 	"net/http"
+	"strconv"
 
 	"github.com/gin-gonic/gin"
 )
@@ -60,5 +61,40 @@ func (h *Handler) GetAllCommittees(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{
 		"committees": committees,
+	})
+}
+
+func (h *Handler) UpdateCommittee(c *gin.Context) {
+	committeeIDText := c.Param("committeeId")
+
+	committeeID, err := strconv.Atoi(committeeIDText)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"message": "Invalid committee ID",
+		})
+		return
+	}
+
+	var req UpdateCommitteeRequest
+
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"message": "Invalid request",
+			"error":   err.Error(),
+		})
+		return
+	}
+
+	committee, err := h.Service.UpdateCommittee(c.Request.Context(), committeeID, req)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"message": err.Error(),
+		})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message":   "Committee updated successfully",
+		"committee": committee,
 	})
 }

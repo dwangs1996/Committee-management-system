@@ -26,3 +26,14 @@ type CreateCommitteeRequest struct {
 	EndDate       string `json:"end_date"`
 	Status        string `json:"status"`
 }
+
+type UpdateCommitteeRequest struct {
+	Name          string `json:"name" binding:"required"`
+	CommitteeType string `json:"committee_type"`
+	Description   string `json:"description"`
+	Purpose       string `json:"purpose"`
+	Department    string `json:"department"`
+	StartDate     string `json:"start_date"`
+	EndDate       string `json:"end_date"`
+	Status        string `json:"status"`
+}

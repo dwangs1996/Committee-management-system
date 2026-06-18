@@ -12,4 +12,5 @@ func RegisterRoutes(router *gin.Engine, handler *Handler, jwtSecret string) {
 
 	committeeRoutes.GET("", handler.GetAllCommittees)
 	committeeRoutes.POST("", handler.CreateCommittee)
+	committeeRoutes.PUT("/:committeeId", handler.UpdateCommittee)
 }
