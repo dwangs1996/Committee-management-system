@@ -96,3 +96,38 @@ func (h *Handler) GetAllMeetings(c *gin.Context) {
 		"meetings": meetings,
 	})
 }
+
+func (h *Handler) UpdateMeeting(c *gin.Context) {
+	meetingIDText := c.Param("meetingId")
+
+	meetingID, err := strconv.Atoi(meetingIDText)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"message": "Invalid meeting ID",
+		})
+		return
+	}
+
+	var req UpdateMeetingRequest
+
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"message": "Invalid request",
+			"error":   err.Error(),
+		})
+		return
+	}
+
+	meeting, err := h.Service.UpdateMeeting(c.Request.Context(), meetingID, req)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"message": err.Error(),
+		})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message": "Meeting updated successfully",
+		"meeting": meeting,
+	})
+}

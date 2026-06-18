@@ -208,3 +208,55 @@ func (r *Repository) GetAllMeetings(ctx context.Context) ([]MeetingResponse, err
 
 	return meetings, nil
 }
+
+func (r *Repository) UpdateMeeting(ctx context.Context, id int, req UpdateMeetingRequest) (*MeetingResponse, error) {
+	query := `
+		UPDATE meetings
+		SET title = $1,
+		    meeting_date = $2,
+		    start_time = $3,
+		    end_time = $4,
+		    venue = $5,
+		    status = $6,
+		    agenda = $7,
+		    minutes_summary = $8,
+		    updated_at = CURRENT_TIMESTAMP
+		WHERE id = $9
+		RETURNING id, committee_id, title, meeting_date, start_time, end_time, venue, status, agenda, minutes_summary, created_by, created_at
+	`
+
+	var updatedMeeting MeetingResponse
+
+	err := r.DB.QueryRow(
+		ctx,
+		query,
+		req.Title,
+		req.MeetingDate,
+		req.StartTime,
+		req.EndTime,
+		req.Venue,
+		req.Status,
+		req.Agenda,
+		req.MinutesSummary,
+		id,
+	).Scan(
+		&updatedMeeting.ID,
+		&updatedMeeting.CommitteeID,
+		&updatedMeeting.Title,
+		&updatedMeeting.MeetingDate,
+		&updatedMeeting.StartTime,
+		&updatedMeeting.EndTime,
+		&updatedMeeting.Venue,
+		&updatedMeeting.Status,
+		&updatedMeeting.Agenda,
+		&updatedMeeting.MinutesSummary,
+		&updatedMeeting.CreatedBy,
+		&updatedMeeting.CreatedAt,
+	)
+
+	if err != nil {
+		return nil, err
+	}
+
+	return &updatedMeeting, nil
+}
