@@ -352,3 +352,27 @@ export async function updateActionItemStatus(meetingId, actionItemId, status) {
 
   return data.action_item;
 }
+
+export async function updateMeeting(committeeId, meetingId, meetingData) {
+  const token = localStorage.getItem("cms_token");
+
+  const response = await fetch(
+    `${API_BASE_URL}/api/committees/${committeeId}/meetings/${meetingId}`,
+    {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(meetingData),
+    }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to update meeting");
+  }
+
+  return data.meeting;
+}

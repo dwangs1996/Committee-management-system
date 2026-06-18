@@ -8,11 +8,13 @@ import {
   getMeetingDecisions,
   createMeetingDocument,
   getMeetingDocuments,
+  updateMeeting,
 } from "./committeesApi";
 import AddAgendaForm from "./AddAgendaForm";
 import AddDecisionForm from "./AddDecisionForm";
 import AddActionItemForm from "./AddActionItemForm";
 import AddDocumentForm from "./AddDocumentForm";
+import EditMeetingForm from "./EditMeetingForm";
 import "./CommitteesPage.css";
 
 function MeetingDetailsPage({ meeting, onBack }) {
@@ -113,6 +115,24 @@ function MeetingDetailsPage({ meeting, onBack }) {
     }
   }
 
+  async function handleUpdateMeeting(meetingData) {
+  try {
+    setError("");
+    const updatedMeeting = await updateMeeting(
+      meeting.committee_id,
+      meeting.id,
+      meetingData
+    );
+
+    alert("Meeting updated successfully");
+
+    Object.assign(meeting, updatedMeeting);
+  } catch (err) {
+    setError(err.message);
+    alert(err.message);
+  }
+}
+
   return (
     <main className="committees-page">
       <div className="committees-header">
@@ -130,6 +150,7 @@ function MeetingDetailsPage({ meeting, onBack }) {
       </div>
 
       {error && <p className="error-message">{error}</p>}
+      <EditMeetingForm meeting={meeting} onUpdateMeeting={handleUpdateMeeting} />
 
       <AddAgendaForm onCreateAgenda={handleCreateAgenda} />
       <AddDecisionForm onCreateDecision={handleCreateDecision} />
