@@ -5,6 +5,7 @@ import "./CommitteesPage.css";
 function ActionItemsPage({ onBack }) {
   const [actionItems, setActionItems] = useState([]);
   const [error, setError] = useState("");
+  const [statusFilter, setStatusFilter] = useState("All");
 
   async function loadActionItems() {
     try {
@@ -31,6 +32,11 @@ function ActionItemsPage({ onBack }) {
     loadActionItems();
   }, []);
 
+  const filteredActionItems =
+    statusFilter === "All"
+      ? actionItems
+      : actionItems.filter((item) => item.status === statusFilter);
+
   return (
     <main className="committees-page">
       <div className="committees-header">
@@ -48,8 +54,23 @@ function ActionItemsPage({ onBack }) {
 
       <section className="committees-list">
         <h2>Action Items</h2>
+        <div className="filter-row">
+          <label>
+            Filter by Status
+            <select
+              value={statusFilter}
+              onChange={(event) => setStatusFilter(event.target.value)}
+            >
+              <option value="All">All</option>
+              <option value="Open">Open</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+              <option value="Deferred">Deferred</option>
+            </select>
+          </label>
+        </div>
 
-        {actionItems.length === 0 ? (
+        {filteredActionItems.length === 0 ? (
           <p>No action items found.</p>
         ) : (
           <table>
@@ -66,7 +87,7 @@ function ActionItemsPage({ onBack }) {
             </thead>
 
             <tbody>
-              {actionItems.map((item) => (
+              {filteredActionItems.map((item) => (
                 <tr key={item.id}>
                   <td>{item.title}</td>
                   <td>{item.meeting_id}</td>
