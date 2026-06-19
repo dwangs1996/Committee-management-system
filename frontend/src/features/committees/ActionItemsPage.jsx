@@ -79,7 +79,7 @@ function ActionItemsPage({ onBack }) {
                 <th>Title</th>
                 <th>Meeting ID</th>
                 <th>Description</th>
-                <th>Assigned User ID</th>
+                <th>Assigned To</th>
                 <th>Due Date</th>
                 <th>Priority</th>
                 <th>Status</th>
@@ -92,7 +92,7 @@ function ActionItemsPage({ onBack }) {
                   <td>{item.title}</td>
                   <td>{item.meeting_id}</td>
                   <td>{item.description || "-"}</td>
-                  <td>{item.assigned_user_id || "-"}</td>
+                  <td>{item.assigned_user_name || "-"}</td>
                   <td>
                     {item.due_date ? item.due_date.substring(0, 10) : "-"}
                   </td>
