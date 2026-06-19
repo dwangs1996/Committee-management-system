@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function AddActionItemForm({ onCreateActionItem }) {
+function AddActionItemForm({ users, onCreateActionItem }) {
   const [formData, setFormData] = useState({
     decision_id: "",
     title: "",
@@ -92,14 +92,19 @@ function AddActionItemForm({ onCreateActionItem }) {
       </label>
 
       <label>
-        Assigned User ID
-        <input
-          type="number"
+        Assigned To
+        <select
           name="assigned_user_id"
           value={formData.assigned_user_id}
           onChange={handleChange}
-          placeholder="Optional"
-        />
+        >
+          <option value="">Not assigned</option>
+          {users.map((user) => (
+            <option key={user.id} value={user.id}>
+              {user.full_name} ({user.email})
+            </option>
+          ))}
+        </select>
       </label>
 
       <label>
@@ -114,7 +119,11 @@ function AddActionItemForm({ onCreateActionItem }) {
 
       <label>
         Priority
-        <select name="priority" value={formData.priority} onChange={handleChange}>
+        <select
+          name="priority"
+          value={formData.priority}
+          onChange={handleChange}
+        >
           <option value="Low">Low</option>
           <option value="Medium">Medium</option>
           <option value="High">High</option>

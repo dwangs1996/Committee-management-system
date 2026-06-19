@@ -15,6 +15,7 @@ import AddDecisionForm from "./AddDecisionForm";
 import AddActionItemForm from "./AddActionItemForm";
 import AddDocumentForm from "./AddDocumentForm";
 import EditMeetingForm from "./EditMeetingForm";
+import { getUsers } from "../users/usersApi";
 import "./CommitteesPage.css";
 
 function MeetingDetailsPage({ meeting, onBack }) {
@@ -22,6 +23,7 @@ function MeetingDetailsPage({ meeting, onBack }) {
   const [decisions, setDecisions] = useState([]);
   const [actionItems, setActionItems] = useState([]);
   const [documents, setDocuments] = useState([]);
+  const [users, setUsers] = useState([]);
   const [error, setError] = useState("");
 
   async function loadAgendas() {
@@ -64,11 +66,22 @@ function MeetingDetailsPage({ meeting, onBack }) {
     }
   }
 
+  async function loadUsers() {
+  try {
+    setError("");
+    const data = await getUsers();
+    setUsers(data);
+  } catch (err) {
+    setError(err.message);
+  }
+}
+
   useEffect(() => {
     loadAgendas();
     loadDecisions();
     loadActionItems();
     loadDocuments();
+    loadUsers();
   }, [meeting.id]);
 
   async function handleCreateAgenda(agendaData) {
@@ -154,7 +167,7 @@ function MeetingDetailsPage({ meeting, onBack }) {
 
       <AddAgendaForm onCreateAgenda={handleCreateAgenda} />
       <AddDecisionForm onCreateDecision={handleCreateDecision} />
-      <AddActionItemForm onCreateActionItem={handleCreateActionItem} />
+      <AddActionItemForm users={users} onCreateActionItem={handleCreateActionItem}/>
       <AddDocumentForm onCreateDocument={handleCreateDocument} />
 
       <section className="committees-list">
