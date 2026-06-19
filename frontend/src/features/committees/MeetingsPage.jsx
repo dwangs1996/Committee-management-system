@@ -5,6 +5,7 @@ import "./CommitteesPage.css";
 function MeetingsPage({ onBack, onSelectMeeting }) {
   const [meetings, setMeetings] = useState([]);
   const [error, setError] = useState("");
+  const [statusFilter, setStatusFilter] = useState("All");
 
   async function loadMeetings() {
     try {
@@ -19,6 +20,11 @@ function MeetingsPage({ onBack, onSelectMeeting }) {
   useEffect(() => {
     loadMeetings();
   }, []);
+
+  const filteredMeetings =
+    statusFilter === "All"
+      ? meetings
+      : meetings.filter((meeting) => meeting.status === statusFilter);
 
   return (
     <main className="committees-page">
@@ -37,8 +43,23 @@ function MeetingsPage({ onBack, onSelectMeeting }) {
 
       <section className="committees-list">
         <h2>Meetings</h2>
+        <div className="filter-row">
+          <label>
+            Filter by Status
+            <select
+              value={statusFilter}
+              onChange={(event) => setStatusFilter(event.target.value)}
+            >
+              <option value="All">All</option>
+              <option value="Scheduled">Scheduled</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+              <option value="Postponed">Postponed</option>
+            </select>
+          </label>
+        </div>
 
-        {meetings.length === 0 ? (
+        {filteredMeetings.length === 0 ? (
           <p>No meetings found.</p>
         ) : (
           <table>
@@ -53,7 +74,7 @@ function MeetingsPage({ onBack, onSelectMeeting }) {
             </thead>
 
             <tbody>
-              {meetings.map((meeting) => (
+              {filteredMeetings.map((meeting) => (
                 <tr
                   key={meeting.id}
                   className="clickable-row"
