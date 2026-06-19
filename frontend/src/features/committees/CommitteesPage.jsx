@@ -9,6 +9,7 @@ function CommitteesPage({ onBack, onOpenCommittee }) {
   const [loading, setLoading] = useState(true);
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [statusFilter, setStatusFilter] = useState("All");
+  const [searchText, setSearchText] = useState("");
 
   useEffect(() => {
     async function loadCommittees() {
@@ -25,10 +26,20 @@ function CommitteesPage({ onBack, onOpenCommittee }) {
     loadCommittees();
   }, []);
 
-  const filteredCommittees =
-    statusFilter === "All"
-      ? committees
-      : committees.filter((committee) => committee.status === statusFilter);
+  const filteredCommittees = committees.filter((committee) => {
+    const matchesStatus =
+      statusFilter === "All" || committee.status === statusFilter;
+
+    const searchValue = searchText.toLowerCase();
+
+    const matchesSearch =
+      committee.name.toLowerCase().includes(searchValue) ||
+      (committee.committee_type || "").toLowerCase().includes(searchValue) ||
+      (committee.department || "").toLowerCase().includes(searchValue) ||
+      (committee.description || "").toLowerCase().includes(searchValue);
+
+    return matchesStatus && matchesSearch;
+  });
 
   return (
     <main className="committees-page">
@@ -75,6 +86,18 @@ function CommitteesPage({ onBack, onOpenCommittee }) {
               <option value="Completed">Completed</option>
               <option value="Archived">Archived</option>
             </select>
+          </label>
+        </div>
+
+        <div className="filter-row">
+          <label>
+            Search Committees
+            <input
+              type="text"
+              value={searchText}
+              onChange={(event) => setSearchText(event.target.value)}
+              placeholder="Search by name, type, department, or description"
+            />
           </label>
         </div>
 
