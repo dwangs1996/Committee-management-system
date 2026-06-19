@@ -18,6 +18,7 @@ function CommitteeDetailsPage({ committee, onBack, onSelectMeeting }) {
   const [showAddMemberForm, setShowAddMemberForm] = useState(false);
   const [meetings, setMeetings] = useState([]);
   const [showAddMeetingForm, setShowAddMeetingForm] = useState(false);
+  const [showEditCommitteeForm, setShowEditCommitteeForm] = useState(false);
 
   useEffect(() => {
     async function loadData() {
@@ -67,10 +68,20 @@ function CommitteeDetailsPage({ committee, onBack, onSelectMeeting }) {
         </div>
 
         <div className="committees-header-actions">
-          <button onClick={() => setShowAddMeetingForm(true)}>
-            Create Meeting
+          <button
+            onClick={() => setShowEditCommitteeForm(!showEditCommitteeForm)}
+          >
+            {showEditCommitteeForm ? "Hide Edit Committee" : "Edit Committee"}
           </button>
-          <button onClick={() => setShowAddMemberForm(true)}>Add Member</button>
+
+          <button onClick={() => setShowAddMeetingForm(!showAddMeetingForm)}>
+            {showAddMeetingForm ? "Hide Meeting Form" : "Create Meeting"}
+          </button>
+
+          <button onClick={() => setShowAddMemberForm(!showAddMemberForm)}>
+            {showAddMemberForm ? "Hide Member Form" : "Add Member"}
+          </button>
+
           <button onClick={onBack}>Back to Committees</button>
         </div>
       </header>
@@ -91,10 +102,12 @@ function CommitteeDetailsPage({ committee, onBack, onSelectMeeting }) {
         </p>
       </section>
 
-      <EditCommitteeForm
-        committee={committee}
-        onUpdateCommittee={handleUpdateCommittee}
-      />
+      {showEditCommitteeForm && (
+        <EditCommitteeForm
+          committee={committee}
+          onUpdateCommittee={handleUpdateCommittee}
+        />
+      )}
 
       {showAddMeetingForm && (
         <AddMeetingForm
