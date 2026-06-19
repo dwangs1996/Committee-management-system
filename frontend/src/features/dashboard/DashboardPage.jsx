@@ -108,9 +108,12 @@ function DashboardPage({
           <p>Track all action items</p>
         </div>
 
-        <div className="summary-card">
+        <div
+          className="summary-card clickable-card"
+          onClick={() => onNavigate("reports")}
+        >
           <h3>Reports</h3>
-          <p>Coming soon</p>
+          <p>View system summary reports</p>
         </div>
       </section>
     </main>

@@ -7,6 +7,7 @@ import CommitteeDetailsPage from "./features/committees/CommitteeDetailsPage";
 import MeetingDetailsPage from "./features/committees/MeetingDetailsPage";
 import MeetingsPage from "./features/committees/MeetingsPage";
 import ActionItemsPage from "./features/committees/ActionItemsPage";
+import ReportsPage from "./features/dashboard/ReportsPage";
 
 function App() {
   const [user, setUser] = useState(() => {
@@ -93,6 +94,10 @@ function App() {
   if (currentPage === "actions") {
     return <ActionItemsPage onBack={() => setCurrentPage("dashboard")} />;
   }
+
+  if (currentPage === "reports") {
+  return <ReportsPage onBack={() => setCurrentPage("dashboard")} />;
+}
 
   return (
     <DashboardPage
