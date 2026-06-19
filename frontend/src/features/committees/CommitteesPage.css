@@ -242,6 +242,32 @@
   border-left: 5px solid var(--color-accent);
 }
 
+.report-block {
+  margin-bottom: 18px;
+  padding: 14px;
+  border: 1px solid rgba(88, 89, 91, 0.18);
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.report-block h3 {
+  margin-top: 0;
+  color: #58595b;
+}
+
+.report-block p {
+  margin: 6px 0;
+}
+
+.report-block ul {
+  margin: 8px 0 0;
+  padding-left: 22px;
+}
+
+.report-block li {
+  margin-bottom: 6px;
+}
+
 @media (max-width: 800px) {
   .committees-header {
     flex-direction: column;
