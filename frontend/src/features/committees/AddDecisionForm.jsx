@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function AddDecisionForm({ onCreateDecision }) {
+function AddDecisionForm({ users, onCreateDecision }) {
   const [formData, setFormData] = useState({
     title: "",
     description: "",
@@ -76,14 +76,19 @@ function AddDecisionForm({ onCreateDecision }) {
       </label>
 
       <label>
-        Responsible User ID
-        <input
-          type="number"
+        Responsible Person
+        <select
           name="responsible_user_id"
           value={formData.responsible_user_id}
           onChange={handleChange}
-          placeholder="Optional"
-        />
+        >
+          <option value="">Not assigned</option>
+          {users.map((user) => (
+            <option key={user.id} value={user.id}>
+              {user.full_name} ({user.email})
+            </option>
+          ))}
+        </select>
       </label>
 
       <label>

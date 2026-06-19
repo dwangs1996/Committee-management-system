@@ -67,14 +67,14 @@ function MeetingDetailsPage({ meeting, onBack }) {
   }
 
   async function loadUsers() {
-  try {
-    setError("");
-    const data = await getUsers();
-    setUsers(data);
-  } catch (err) {
-    setError(err.message);
+    try {
+      setError("");
+      const data = await getUsers();
+      setUsers(data);
+    } catch (err) {
+      setError(err.message);
+    }
   }
-}
 
   useEffect(() => {
     loadAgendas();
@@ -129,22 +129,22 @@ function MeetingDetailsPage({ meeting, onBack }) {
   }
 
   async function handleUpdateMeeting(meetingData) {
-  try {
-    setError("");
-    const updatedMeeting = await updateMeeting(
-      meeting.committee_id,
-      meeting.id,
-      meetingData
-    );
+    try {
+      setError("");
+      const updatedMeeting = await updateMeeting(
+        meeting.committee_id,
+        meeting.id,
+        meetingData,
+      );
 
-    alert("Meeting updated successfully");
+      alert("Meeting updated successfully");
 
-    Object.assign(meeting, updatedMeeting);
-  } catch (err) {
-    setError(err.message);
-    alert(err.message);
+      Object.assign(meeting, updatedMeeting);
+    } catch (err) {
+      setError(err.message);
+      alert(err.message);
+    }
   }
-}
 
   return (
     <main className="committees-page">
@@ -163,11 +163,17 @@ function MeetingDetailsPage({ meeting, onBack }) {
       </div>
 
       {error && <p className="error-message">{error}</p>}
-      <EditMeetingForm meeting={meeting} onUpdateMeeting={handleUpdateMeeting} />
+      <EditMeetingForm
+        meeting={meeting}
+        onUpdateMeeting={handleUpdateMeeting}
+      />
 
       <AddAgendaForm onCreateAgenda={handleCreateAgenda} />
-      <AddDecisionForm onCreateDecision={handleCreateDecision} />
-      <AddActionItemForm users={users} onCreateActionItem={handleCreateActionItem}/>
+      <AddDecisionForm users={users} onCreateDecision={handleCreateDecision} />
+      <AddActionItemForm
+        users={users}
+        onCreateActionItem={handleCreateActionItem}
+      />
       <AddDocumentForm onCreateDocument={handleCreateDocument} />
 
       <section className="committees-list">
