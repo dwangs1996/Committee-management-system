@@ -217,7 +217,7 @@ function MeetingDetailsPage({ meeting, onBack }) {
               <tr>
                 <th>Title</th>
                 <th>Description</th>
-                <th>Responsible User ID</th>
+                <th>Responsible Person</th>
                 <th>Due Date</th>
                 <th>Status</th>
               </tr>
@@ -228,7 +228,7 @@ function MeetingDetailsPage({ meeting, onBack }) {
                 <tr key={decision.id}>
                   <td>{decision.title}</td>
                   <td>{decision.description || "-"}</td>
-                  <td>{decision.responsible_user_id || "-"}</td>
+                  <td>{decision.responsible_user_name || "-"}</td>
                   <td>
                     {decision.due_date
                       ? decision.due_date.substring(0, 10)
