@@ -26,6 +26,12 @@ function MeetingDetailsPage({ meeting, onBack }) {
   const [users, setUsers] = useState([]);
   const [error, setError] = useState("");
 
+  const [showEditMeetingForm, setShowEditMeetingForm] = useState(false);
+  const [showAgendaForm, setShowAgendaForm] = useState(false);
+  const [showDecisionForm, setShowDecisionForm] = useState(false);
+  const [showActionItemForm, setShowActionItemForm] = useState(false);
+  const [showDocumentForm, setShowDocumentForm] = useState(false);
+
   async function loadAgendas() {
     try {
       setError("");
@@ -163,18 +169,70 @@ function MeetingDetailsPage({ meeting, onBack }) {
       </div>
 
       {error && <p className="error-message">{error}</p>}
-      <EditMeetingForm
-        meeting={meeting}
-        onUpdateMeeting={handleUpdateMeeting}
-      />
 
-      <AddAgendaForm onCreateAgenda={handleCreateAgenda} />
-      <AddDecisionForm users={users} onCreateDecision={handleCreateDecision} />
-      <AddActionItemForm
-        users={users}
-        onCreateActionItem={handleCreateActionItem}
-      />
-      <AddDocumentForm onCreateDocument={handleCreateDocument} />
+      <div className="form-toggle-row">
+        <button
+          type="button"
+          onClick={() => setShowEditMeetingForm(!showEditMeetingForm)}
+        >
+          {showEditMeetingForm ? "Hide Edit Meeting" : "Edit Meeting"}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setShowAgendaForm(!showAgendaForm)}
+        >
+          {showAgendaForm ? "Hide Agenda Form" : "Add Agenda"}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setShowDecisionForm(!showDecisionForm)}
+        >
+          {showDecisionForm ? "Hide Decision Form" : "Add Decision"}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setShowActionItemForm(!showActionItemForm)}
+        >
+          {showActionItemForm ? "Hide Action Item Form" : "Add Action Item"}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setShowDocumentForm(!showDocumentForm)}
+        >
+          {showDocumentForm ? "Hide Document Form" : "Upload Document"}
+        </button>
+      </div>
+
+      {showEditMeetingForm && (
+        <EditMeetingForm
+          meeting={meeting}
+          onUpdateMeeting={handleUpdateMeeting}
+        />
+      )}
+
+      {showAgendaForm && <AddAgendaForm onCreateAgenda={handleCreateAgenda} />}
+
+      {showDecisionForm && (
+        <AddDecisionForm
+          users={users}
+          onCreateDecision={handleCreateDecision}
+        />
+      )}
+
+      {showActionItemForm && (
+        <AddActionItemForm
+          users={users}
+          onCreateActionItem={handleCreateActionItem}
+        />
+      )}
+
+      {showDocumentForm && (
+        <AddDocumentForm onCreateDocument={handleCreateDocument} />
+      )}
 
       <section className="committees-list">
         <h2>Agenda Items</h2>

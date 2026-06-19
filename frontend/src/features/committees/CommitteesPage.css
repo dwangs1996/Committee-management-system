@@ -231,6 +231,17 @@
   color: var(--color-danger);
 }
 
+.form-toggle-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.form-toggle-row button {
+  border-left: 5px solid var(--color-accent);
+}
+
 @media (max-width: 800px) {
   .committees-header {
     flex-direction: column;
