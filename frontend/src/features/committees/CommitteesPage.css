@@ -284,3 +284,31 @@
     margin: 24px 16px;
   }
 }
+
+@media print {
+  body {
+    background: #ffffff;
+  }
+
+  .dashboard-header,
+  .committees-header,
+  .form-toggle-row,
+  form,
+  button {
+    display: none !important;
+  }
+
+  .committees-page {
+    padding: 0;
+  }
+
+  .committees-list {
+    box-shadow: none;
+    border: none;
+  }
+
+  .report-block {
+    break-inside: avoid;
+    border: 1px solid #cccccc;
+  }
+}

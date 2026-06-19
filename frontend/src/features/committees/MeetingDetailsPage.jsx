@@ -210,6 +210,14 @@ function MeetingDetailsPage({ meeting, onBack }) {
         <button onClick={() => setShowReport(!showReport)}>
           {showReport ? "Hide Report" : "Show Report"}
         </button>
+
+        <button
+          type="button"
+          onClick={() => window.print()}
+          disabled={!showReport}
+        >
+          Print Report
+        </button>
       </div>
 
       {showEditMeetingForm && (
@@ -240,84 +248,92 @@ function MeetingDetailsPage({ meeting, onBack }) {
       )}
 
       {showReport && (
-  <section className="committees-list">
-    <h2>Meeting Report</h2>
+        <section className="committees-list">
+          <h2>Meeting Report</h2>
 
-    <div className="report-block">
-      <h3>Meeting Information</h3>
-      <p><strong>Title:</strong> {meeting.title}</p>
-      <p><strong>Date:</strong> {meeting.meeting_date}</p>
-      <p><strong>Venue:</strong> {meeting.venue || "Not specified"}</p>
-      <p><strong>Status:</strong> {meeting.status}</p>
-    </div>
+          <div className="report-block">
+            <h3>Meeting Information</h3>
+            <p>
+              <strong>Title:</strong> {meeting.title}
+            </p>
+            <p>
+              <strong>Date:</strong> {meeting.meeting_date}
+            </p>
+            <p>
+              <strong>Venue:</strong> {meeting.venue || "Not specified"}
+            </p>
+            <p>
+              <strong>Status:</strong> {meeting.status}
+            </p>
+          </div>
 
-    <div className="report-block">
-      <h3>Agenda Items</h3>
-      {agendas.length === 0 ? (
-        <p>No agenda items recorded.</p>
-      ) : (
-        <ul>
-          {agendas.map((agenda) => (
-            <li key={agenda.id}>
-              <strong>{agenda.title}</strong>
-              {agenda.description ? ` - ${agenda.description}` : ""}
-            </li>
-          ))}
-        </ul>
+          <div className="report-block">
+            <h3>Agenda Items</h3>
+            {agendas.length === 0 ? (
+              <p>No agenda items recorded.</p>
+            ) : (
+              <ul>
+                {agendas.map((agenda) => (
+                  <li key={agenda.id}>
+                    <strong>{agenda.title}</strong>
+                    {agenda.description ? ` - ${agenda.description}` : ""}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <div className="report-block">
+            <h3>Decisions</h3>
+            {decisions.length === 0 ? (
+              <p>No decisions recorded.</p>
+            ) : (
+              <ul>
+                {decisions.map((decision) => (
+                  <li key={decision.id}>
+                    <strong>{decision.decision_text}</strong>
+                    {decision.responsible_user_name
+                      ? ` - Responsible: ${decision.responsible_user_name}`
+                      : ""}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <div className="report-block">
+            <h3>Action Items</h3>
+            {actionItems.length === 0 ? (
+              <p>No action items recorded.</p>
+            ) : (
+              <ul>
+                {actionItems.map((item) => (
+                  <li key={item.id}>
+                    <strong>{item.description}</strong>
+                    {item.assigned_user_name
+                      ? ` - Assigned to: ${item.assigned_user_name}`
+                      : ""}
+                    {item.status ? ` - Status: ${item.status}` : ""}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <div className="report-block">
+            <h3>Uploaded Documents</h3>
+            {documents.length === 0 ? (
+              <p>No documents uploaded.</p>
+            ) : (
+              <ul>
+                {documents.map((document) => (
+                  <li key={document.id}>{document.file_name}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
       )}
-    </div>
-
-    <div className="report-block">
-      <h3>Decisions</h3>
-      {decisions.length === 0 ? (
-        <p>No decisions recorded.</p>
-      ) : (
-        <ul>
-          {decisions.map((decision) => (
-            <li key={decision.id}>
-              <strong>{decision.decision_text}</strong>
-              {decision.responsible_user_name
-                ? ` - Responsible: ${decision.responsible_user_name}`
-                : ""}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-
-    <div className="report-block">
-      <h3>Action Items</h3>
-      {actionItems.length === 0 ? (
-        <p>No action items recorded.</p>
-      ) : (
-        <ul>
-          {actionItems.map((item) => (
-            <li key={item.id}>
-              <strong>{item.description}</strong>
-              {item.assigned_user_name ? ` - Assigned to: ${item.assigned_user_name}` : ""}
-              {item.status ? ` - Status: ${item.status}` : ""}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-
-    <div className="report-block">
-      <h3>Uploaded Documents</h3>
-      {documents.length === 0 ? (
-        <p>No documents uploaded.</p>
-      ) : (
-        <ul>
-          {documents.map((document) => (
-            <li key={document.id}>
-              {document.file_name}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  </section>
-)}
 
       <section className="committees-list">
         <h2>Agenda Items</h2>
