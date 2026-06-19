@@ -8,6 +8,7 @@ function CommitteesPage({ onBack, onOpenCommittee }) {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [showCreateForm, setShowCreateForm] = useState(false);
+  const [statusFilter, setStatusFilter] = useState("All");
 
   useEffect(() => {
     async function loadCommittees() {
@@ -23,6 +24,11 @@ function CommitteesPage({ onBack, onOpenCommittee }) {
 
     loadCommittees();
   }, []);
+
+  const filteredCommittees =
+    statusFilter === "All"
+      ? committees
+      : committees.filter((committee) => committee.status === statusFilter);
 
   return (
     <main className="committees-page">
@@ -54,15 +60,33 @@ function CommitteesPage({ onBack, onOpenCommittee }) {
       )}
 
       <section className="committees-card">
+        <h2>Committees</h2>
+
+        <div className="filter-row">
+          <label>
+            Filter by Status
+            <select
+              value={statusFilter}
+              onChange={(event) => setStatusFilter(event.target.value)}
+            >
+              <option value="All">All</option>
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+              <option value="Completed">Completed</option>
+              <option value="Archived">Archived</option>
+            </select>
+          </label>
+        </div>
+
         {loading && <p>Loading committees...</p>}
 
         {error && <p className="committees-error">{error}</p>}
 
-        {!loading && !error && committees.length === 0 && (
+        {!loading && !error && filteredCommittees.length === 0 && (
           <p>No committees found. Create your first committee.</p>
         )}
 
-        {!loading && !error && committees.length > 0 && (
+        {!loading && !error && filteredCommittees.length > 0 && (
           <table className="committees-table">
             <thead>
               <tr>
@@ -77,8 +101,12 @@ function CommitteesPage({ onBack, onOpenCommittee }) {
             </thead>
 
             <tbody>
-              {committees.map((committee) => (
-                <tr key={committee.id} className="clickable-row" onClick={() => onOpenCommittee(committee)}>
+              {filteredCommittees.map((committee) => (
+                <tr
+                  key={committee.id}
+                  className="clickable-row"
+                  onClick={() => onOpenCommittee(committee)}
+                >
                   <td>{committee.id}</td>
                   <td>{committee.name}</td>
                   <td>{committee.committee_type}</td>
