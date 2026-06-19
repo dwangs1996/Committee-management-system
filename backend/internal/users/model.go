@@ -21,3 +21,10 @@ type CreateUserRequest struct {
 	Position   string `json:"position"`
 	RoleID     int    `json:"role_id" binding:"required"`
 }
+
+type UpdateUserRequest struct {
+	FullName string `json:"full_name" binding:"required"`
+	Email    string `json:"email" binding:"required"`
+	RoleID   int    `json:"role_id" binding:"required"`
+	IsActive bool   `json:"is_active"`
+}

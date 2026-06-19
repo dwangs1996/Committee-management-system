@@ -13,4 +13,5 @@ func RegisterRoutes(router *gin.Engine, handler *Handler, jwtSecret string) {
 
 	userRoutes.GET("", handler.GetAllUsers)
 	userRoutes.POST("", handler.CreateUser)
+	userRoutes.PUT("/:userId", handler.UpdateUser)
 }

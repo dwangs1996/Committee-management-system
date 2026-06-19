@@ -140,3 +140,50 @@ func (r *Repository) CreateUser(ctx context.Context, req CreateUserRequest, pass
 
 	return &user, nil
 }
+
+func (r *Repository) UpdateUser(ctx context.Context, id int, req UpdateUserRequest) (*UserResponse, error) {
+	query := `
+		UPDATE users
+		SET full_name = $1,
+		    email = $2,
+		    is_active = $3,
+		    updated_at = CURRENT_TIMESTAMP
+		WHERE id = $4
+		RETURNING id, full_name, email, COALESCE(department, ''), COALESCE(position, ''), is_active, created_at
+	`
+
+	var user UserResponse
+
+	err := r.DB.QueryRow(
+		ctx,
+		query,
+		req.FullName,
+		req.Email,
+		req.IsActive,
+		id,
+	).Scan(
+		&user.ID,
+		&user.FullName,
+		&user.Email,
+		&user.Department,
+		&user.Position,
+		&user.IsActive,
+		&user.CreatedAt,
+	)
+
+	if err != nil {
+		return nil, err
+	}
+
+	_, err = r.DB.Exec(ctx, `DELETE FROM user_roles WHERE user_id = $1`, id)
+	if err != nil {
+		return nil, err
+	}
+
+	_, err = r.DB.Exec(ctx, `INSERT INTO user_roles (user_id, role_id) VALUES ($1, $2)`, id, req.RoleID)
+	if err != nil {
+		return nil, err
+	}
+
+	return &user, nil
+}

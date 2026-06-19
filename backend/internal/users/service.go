@@ -31,3 +31,19 @@ func (s *Service) CreateUser(ctx context.Context, req CreateUserRequest) (*UserR
 
 	return s.Repo.CreateUser(ctx, req, string(passwordHash))
 }
+
+func (s *Service) UpdateUser(ctx context.Context, id int, req UpdateUserRequest) (*UserResponse, error) {
+	if req.FullName == "" {
+		return nil, errors.New("full name is required")
+	}
+
+	if req.Email == "" {
+		return nil, errors.New("email is required")
+	}
+
+	if req.RoleID <= 0 {
+		return nil, errors.New("role is required")
+	}
+
+	return s.Repo.UpdateUser(ctx, id, req)
+}
