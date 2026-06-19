@@ -39,3 +39,24 @@ export async function createUser(userData) {
 
   return data.user;
 }
+
+export async function updateUser(userId, userData) {
+  const token = localStorage.getItem("cms_token");
+
+  const response = await fetch(`${API_BASE_URL}/api/users/${userId}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(userData),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to update user");
+  }
+
+  return data.user;
+}

@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
-import { getUsers } from "./usersApi";
+import { createUser, getUsers, updateUser } from "./usersApi";
 import CreateUserForm from "./CreateUserForm";
+import EditUserForm from "./EditUserForm";
 import "./UsersPage.css";
 
 function UsersPage({ onBack }) {
   const [users, setUsers] = useState([]);
   const [error, setError] = useState("");
+  const [selectedUser, setSelectedUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [showCreateForm, setShowCreateForm] = useState(false);
 
@@ -24,6 +26,39 @@ function UsersPage({ onBack }) {
     loadUsers();
   }, []);
 
+  async function handleUpdateUser(userData) {
+    try {
+      setError("");
+      const updatedUser = await updateUser(selectedUser.id, userData);
+
+      setUsers((prevUsers) =>
+        prevUsers.map((user) =>
+          user.id === selectedUser.id
+            ? {
+                ...user,
+                ...updatedUser,
+                roles: [
+                  userData.role_id === 1
+                    ? "Administrator"
+                    : userData.role_id === 2
+                      ? "Committee Secretary"
+                      : userData.role_id === 3
+                        ? "Committee Member"
+                        : "Viewer / Management",
+                ],
+              }
+            : user,
+        ),
+      );
+
+      setSelectedUser(null);
+      alert("User updated successfully");
+    } catch (err) {
+      setError(err.message);
+      alert(err.message);
+    }
+  }
+
   return (
     <main className="users-page">
       <header className="users-header">
@@ -33,20 +68,28 @@ function UsersPage({ onBack }) {
         </div>
 
         <div className="users-header-actions">
-            <button onClick={() => setShowCreateForm(true)}>Create User</button>
-            <button onClick={onBack}>Back to Dashboard</button>
+          <button onClick={() => setShowCreateForm(true)}>Create User</button>
+          <button onClick={onBack}>Back to Dashboard</button>
         </div>
       </header>
 
       {showCreateForm && (
         <CreateUserForm
-            onUserCreated={(newUser) => {
-                setUsers((prevUsers) => [...prevUsers, newUser]);
-                setShowCreateForm(false);
-            }}
-            onCancel={() => setShowCreateForm(false)}
+          onUserCreated={(newUser) => {
+            setUsers((prevUsers) => [...prevUsers, newUser]);
+            setShowCreateForm(false);
+          }}
+          onCancel={() => setShowCreateForm(false)}
         />
-    )}
+      )}
+
+      {selectedUser && (
+        <EditUserForm
+          user={selectedUser}
+          onUpdateUser={handleUpdateUser}
+          onCancel={() => setSelectedUser(null)}
+        />
+      )}
 
       <section className="users-card">
         {loading && <p>Loading users...</p>}
@@ -64,6 +107,7 @@ function UsersPage({ onBack }) {
                 <th>Position</th>
                 <th>Roles</th>
                 <th>Status</th>
+                <th>Action</th>
               </tr>
             </thead>
 
@@ -77,6 +121,11 @@ function UsersPage({ onBack }) {
                   <td>{user.position}</td>
                   <td>{user.roles.join(", ")}</td>
                   <td>{user.is_active ? "Active" : "Inactive"}</td>
+                  <td>
+                    <button type="button" onClick={() => setSelectedUser(user)}>
+                      Edit
+                    </button>
+                  </td>
                 </tr>
               ))}
             </tbody>
