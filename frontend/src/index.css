@@ -1,4 +1,62 @@
 :root {
+  --color-white: #ffffff;
+  --color-primary: #92c5f7;
+  --color-dark: #58595b;
+  --color-accent: #a07a43;
+
+  --color-background: #f7fbff;
+  --color-card: #ffffff;
+  --color-border: #d6e8fb;
+  --color-primary-hover: #72b4f2;
+  --color-accent-hover: #8a6635;
+  --color-text: #58595b;
+  --color-muted: #6f7173;
+  --color-danger: #b42318;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+  background: var(--color-primary);
+  color: var(--color-dark);
+  border: 1px solid var(--color-primary-hover);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--color-primary-hover);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+input,
+select,
+textarea {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 10px;
+  color: var(--color-text);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--color-primary);
+  border-color: var(--color-primary-hover);
+}
+
+:root {
   --text: #6b6375;
   --text-h: #08060d;
   --bg: #fff;

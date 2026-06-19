@@ -56,6 +56,8 @@ function DashboardPage({
 
       {summaryError && <p className="error-message">{summaryError}</p>}
 
+      <h2 className="dashboard-section-title">Summary</h2>
+
       <section className="dashboard-grid">
         <div className="summary-card">
           <h3>Total Committees</h3>
@@ -78,6 +80,7 @@ function DashboardPage({
         </div>
       </section>
 
+      <h2 className="dashboard-section-title">Modules</h2>
       <section className="dashboard-grid">
         <div className="summary-card clickable-card" onClick={onOpenUsers}>
           <h3>Users</h3>
@@ -89,12 +92,18 @@ function DashboardPage({
           <p>Create and view committees</p>
         </div>
 
-        <div className="summary-card clickable-card" onClick={() => onNavigate("meetings")}>
+        <div
+          className="summary-card clickable-card"
+          onClick={() => onNavigate("meetings")}
+        >
           <h3>Meetings</h3>
           <p>View all committee meetings</p>
         </div>
 
-        <div className="summary-card clickable-card" onClick={() => onNavigate("actions")}>
+        <div
+          className="summary-card clickable-card"
+          onClick={() => onNavigate("actions")}
+        >
           <h3>Actions</h3>
           <p>Track all action items</p>
         </div>

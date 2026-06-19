@@ -167,6 +167,70 @@
   min-height: 80px;
 }
 
+.committees-page {
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.committees-header,
+.committees-card,
+.committees-list,
+.committee-form {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 4px 12px rgba(88, 89, 91, 0.08);
+}
+
+.committees-header {
+  border-bottom: 4px solid var(--color-primary);
+}
+
+.committees-header h1,
+.committees-card h2,
+.committees-list h2,
+.committee-form h3 {
+  color: var(--color-dark);
+}
+
+.committees-header p,
+.committees-card p,
+.committees-list p {
+  color: var(--color-muted);
+}
+
+.committees-table th,
+.committees-list th {
+  background: var(--color-primary);
+  color: var(--color-dark);
+}
+
+.committees-table td,
+.committees-list td {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.clickable-row:hover {
+  background: #eef7ff;
+}
+
+.filter-row {
+  margin: 12px 0 18px;
+}
+
+.filter-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 260px;
+  font-weight: 600;
+  color: var(--color-dark);
+}
+
+.committees-error,
+.error-message {
+  color: var(--color-danger);
+}
+
 @media (max-width: 800px) {
   .committees-header {
     flex-direction: column;
