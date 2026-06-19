@@ -58,11 +58,22 @@ func (r *Repository) CreateDecision(ctx context.Context, decision MeetingDecisio
 
 func (r *Repository) GetDecisionsByMeetingID(ctx context.Context, meetingID int) ([]MeetingDecision, error) {
 	query := `
-		SELECT id, meeting_id, title, description, responsible_user_id, due_date, status, created_at, updated_at
-		FROM meeting_decisions
-		WHERE meeting_id = $1
-		ORDER BY id ASC
-	`
+	SELECT 
+		md.id,
+		md.meeting_id,
+		md.title,
+		md.description,
+		md.responsible_user_id,
+		u.full_name AS responsible_user_name,
+		md.due_date,
+		md.status,
+		md.created_at,
+		md.updated_at
+	FROM meeting_decisions md
+	LEFT JOIN users u ON md.responsible_user_id = u.id
+	WHERE md.meeting_id = $1
+	ORDER BY md.id ASC
+`
 
 	rows, err := r.DB.Query(ctx, query, meetingID)
 	if err != nil {
@@ -81,6 +92,7 @@ func (r *Repository) GetDecisionsByMeetingID(ctx context.Context, meetingID int)
 			&decision.Title,
 			&decision.Description,
 			&decision.ResponsibleUserID,
+			&decision.ResponsibleUserName,
 			&decision.DueDate,
 			&decision.Status,
 			&decision.CreatedAt,
