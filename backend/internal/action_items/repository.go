@@ -110,19 +110,32 @@ func (r *Repository) GetActionItemsByMeetingID(ctx context.Context, meetingID in
 
 func (r *Repository) GetAllActionItems(ctx context.Context) ([]ActionItem, error) {
 	query := `
-		SELECT id, meeting_id, decision_id, title, description, assigned_user_id, due_date, priority, status, created_at, updated_at
-		FROM action_items
-		ORDER BY 
-			CASE 
-				WHEN status = 'Open' THEN 1
-				WHEN status = 'In Progress' THEN 2
-				WHEN status = 'Deferred' THEN 3
-				WHEN status = 'Completed' THEN 4
-				ELSE 5
-			END,
-			due_date ASC NULLS LAST,
-			id DESC
-	`
+	SELECT 
+		ai.id,
+		ai.meeting_id,
+		ai.decision_id,
+		ai.title,
+		ai.description,
+		ai.assigned_user_id,
+		u.full_name AS assigned_user_name,
+		ai.due_date,
+		ai.priority,
+		ai.status,
+		ai.created_at,
+		ai.updated_at
+	FROM action_items ai
+	LEFT JOIN users u ON ai.assigned_user_id = u.id
+	ORDER BY 
+		CASE 
+			WHEN ai.status = 'Open' THEN 1
+			WHEN ai.status = 'In Progress' THEN 2
+			WHEN ai.status = 'Deferred' THEN 3
+			WHEN ai.status = 'Completed' THEN 4
+			ELSE 5
+		END,
+		ai.due_date ASC NULLS LAST,
+		ai.id DESC
+`
 
 	rows, err := r.DB.Query(ctx, query)
 	if err != nil {
@@ -142,6 +155,7 @@ func (r *Repository) GetAllActionItems(ctx context.Context) ([]ActionItem, error
 			&item.Title,
 			&item.Description,
 			&item.AssignedUserID,
+			&item.AssignedUserName,
 			&item.DueDate,
 			&item.Priority,
 			&item.Status,
