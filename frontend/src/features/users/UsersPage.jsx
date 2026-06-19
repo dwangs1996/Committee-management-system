@@ -120,7 +120,17 @@ function UsersPage({ onBack }) {
                   <td>{user.department}</td>
                   <td>{user.position}</td>
                   <td>{user.roles.join(", ")}</td>
-                  <td>{user.is_active ? "Active" : "Inactive"}</td>
+                  <td>
+                    <span
+                      className={
+                        user.is_active
+                          ? "status-badge active"
+                          : "status-badge inactive"
+                      }
+                    >
+                      {user.is_active ? "Active" : "Inactive"}
+                    </span>
+                  </td>
                   <td>
                     <button type="button" onClick={() => setSelectedUser(user)}>
                       Edit

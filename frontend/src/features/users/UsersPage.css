@@ -117,6 +117,24 @@
   background: #6b7280;
 }
 
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status-badge.active {
+  background: rgba(146, 197, 247, 0.35);
+  color: #1f4f7a;
+}
+
+.status-badge.inactive {
+  background: rgba(88, 89, 91, 0.16);
+  color: #58595b;
+}
+
 @media (max-width: 800px) {
   .users-header {
     flex-direction: column;
