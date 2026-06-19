@@ -6,6 +6,7 @@ function MeetingsPage({ onBack, onSelectMeeting }) {
   const [meetings, setMeetings] = useState([]);
   const [error, setError] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
+  const [searchText, setSearchText] = useState("");
 
   async function loadMeetings() {
     try {
@@ -21,10 +22,20 @@ function MeetingsPage({ onBack, onSelectMeeting }) {
     loadMeetings();
   }, []);
 
-  const filteredMeetings =
-    statusFilter === "All"
-      ? meetings
-      : meetings.filter((meeting) => meeting.status === statusFilter);
+  const filteredMeetings = meetings.filter((meeting) => {
+    const matchesStatus =
+      statusFilter === "All" || meeting.status === statusFilter;
+
+    const searchValue = searchText.toLowerCase();
+
+    const matchesSearch =
+      meeting.title.toLowerCase().includes(searchValue) ||
+      (meeting.venue || "").toLowerCase().includes(searchValue) ||
+      (meeting.status || "").toLowerCase().includes(searchValue) ||
+      (meeting.agenda || "").toLowerCase().includes(searchValue);
+
+    return matchesStatus && matchesSearch;
+  });
 
   return (
     <main className="committees-page">
@@ -56,6 +67,18 @@ function MeetingsPage({ onBack, onSelectMeeting }) {
               <option value="Cancelled">Cancelled</option>
               <option value="Postponed">Postponed</option>
             </select>
+          </label>
+        </div>
+
+        <div className="filter-row">
+          <label>
+            Search Meetings
+            <input
+              type="text"
+              value={searchText}
+              onChange={(event) => setSearchText(event.target.value)}
+              placeholder="Search by title, venue, status, or agenda"
+            />
           </label>
         </div>
 
