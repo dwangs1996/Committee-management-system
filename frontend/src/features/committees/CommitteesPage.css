@@ -637,3 +637,148 @@
   background: rgba(17, 24, 39, 0.12);
   color: #111827;
 }
+
+
+/*Add Meeting Details hero CSS*/
+.meeting-details-hero {
+  max-width: 1100px;
+  margin: 0 auto 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 32px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ffffff 0%, #eaf4ff 75%, #f8f5ef 100%);
+  border: 1px solid rgba(146, 197, 247, 0.7);
+  box-shadow: 0 16px 35px rgba(88, 89, 91, 0.12);
+}
+
+.meeting-details-hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  color: #111827;
+}
+
+/*Style Meeting actions toolbar*/
+.meeting-actions-toolbar {
+  max-width: 1100px;
+  margin: 0 auto 24px;
+  padding: 16px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(88, 89, 91, 0.14);
+  box-shadow: 0 10px 24px rgba(88, 89, 91, 0.08);
+}
+
+.meeting-actions-toolbar button {
+  background: rgba(146, 197, 247, 0.35);
+  color: #1f4f7a;
+}
+
+.meeting-actions-toolbar button:hover {
+  background: #92c5f7;
+  color: #111827;
+}
+
+.meeting-actions-toolbar button:disabled {
+  background: rgba(88, 89, 91, 0.14);
+  color: #58595b;
+}
+
+/*Add Meeting section card CSS*/
+.meeting-section-card {
+  max-width: 1100px;
+  margin: 0 auto 24px;
+  padding: 24px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid rgba(88, 89, 91, 0.14);
+  box-shadow: 0 12px 28px rgba(88, 89, 91, 0.1);
+  overflow-x: auto;
+}
+
+.meeting-section-card table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.meeting-section-card thead {
+  background: rgba(146, 197, 247, 0.22);
+}
+
+.meeting-section-card th {
+  padding: 14px 16px;
+  color: #111827;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid rgba(88, 89, 91, 0.14);
+}
+
+.meeting-section-card td {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(88, 89, 91, 0.1);
+  color: #374151;
+}
+
+.meeting-section-card tbody tr:hover {
+  background: rgba(146, 197, 247, 0.12);
+}
+
+.meeting-section-card tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+/*Add missing status badge styles*/
+.committee-status-badge.pending {
+  background: rgba(160, 122, 67, 0.16);
+  color: #7a5a2e;
+}
+
+.committee-status-badge.in-progress {
+  background: rgba(146, 197, 247, 0.35);
+  color: #1f4f7a;
+}
+
+.committee-status-badge.done {
+  background: rgba(17, 24, 39, 0.12);
+  color: #111827;
+}
+
+.committee-status-badge.open {
+  background: rgba(146, 197, 247, 0.35);
+  color: #1f4f7a;
+}
+
+.committee-status-badge.closed {
+  background: rgba(88, 89, 91, 0.16);
+  color: #58595b;
+}
+
+.committee-status-badge.high {
+  background: rgba(160, 122, 67, 0.2);
+  color: #7a5a2e;
+}
+
+.committee-status-badge.medium {
+  background: rgba(146, 197, 247, 0.3);
+  color: #1f4f7a;
+}
+
+.committee-status-badge.low {
+  background: rgba(88, 89, 91, 0.14);
+  color: #58595b;
+}
+
+.committee-status-badge.deferred {
+  background: rgba(88, 89, 91, 0.14);
+  color: #58595b;
+}
