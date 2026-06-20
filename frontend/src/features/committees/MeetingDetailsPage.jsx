@@ -37,7 +37,7 @@ function MeetingDetailsPage({ meeting, onBack }) {
     try {
       setError("");
       const data = await getMeetingAgendas(meeting.id);
-      setAgendas(data);
+      setAgendas(data || []);
     } catch (err) {
       setError(err.message);
     }
@@ -47,7 +47,7 @@ function MeetingDetailsPage({ meeting, onBack }) {
     try {
       setError("");
       const data = await getMeetingDecisions(meeting.id);
-      setDecisions(data);
+      setDecisions(data || []);
     } catch (err) {
       setError(err.message);
     }
@@ -57,7 +57,7 @@ function MeetingDetailsPage({ meeting, onBack }) {
     try {
       setError("");
       const data = await getMeetingActionItems(meeting.id);
-      setActionItems(data);
+      setActionItems(data || []);
     } catch (err) {
       setError(err.message);
     }
@@ -67,7 +67,7 @@ function MeetingDetailsPage({ meeting, onBack }) {
     try {
       setError("");
       const data = await getMeetingDocuments(meeting.id);
-      setDocuments(data);
+      setDocuments(data || []);
     } catch (err) {
       setError(err.message);
     }
@@ -77,7 +77,7 @@ function MeetingDetailsPage({ meeting, onBack }) {
     try {
       setError("");
       const data = await getUsers();
-      setUsers(data);
+      setUsers(data || []);
     } catch (err) {
       setError(err.message);
     }

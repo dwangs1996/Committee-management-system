@@ -29,9 +29,9 @@ function CommitteeDetailsPage({ committee, onBack, onSelectMeeting }) {
           getCommitteeMeetings(committee.id),
         ]);
 
-        setMembers(membersData);
-        setUsers(usersData);
-        setMeetings(meetingsData);
+        setMembers(membersData || []);
+setUsers(usersData || []);
+setMeetings(meetingsData || []);
       } catch (err) {
         setError(err.message);
       } finally {
@@ -40,7 +40,7 @@ function CommitteeDetailsPage({ committee, onBack, onSelectMeeting }) {
     }
 
     loadData();
-  }, [committee.id]);
+  }, [committee]);
 
   async function handleUpdateCommittee(committeeData) {
     try {
