@@ -66,55 +66,82 @@ function AddDocumentForm({ onCreateDocument }) {
   }
 
   return (
-    <form className="committee-form" onSubmit={handleSubmit}>
-      <h3>Upload Meeting Document</h3>
+    <section className="modern-form-card">
+      <div className="modern-form-header">
+        <div>
+          <p className="form-eyebrow">Meeting Documents</p>
+          <h2>Upload Meeting Document</h2>
+          <p>
+            Upload agendas, minutes, reports, presentations, or supporting
+            documents.
+          </p>
+        </div>
+      </div>
 
-      <label>
-        Title
-        <input
-          type="text"
-          name="title"
-          value={formData.title}
-          onChange={handleChange}
-          placeholder="Example: Meeting agenda document"
-        />
-      </label>
+      <form className="modern-form" onSubmit={handleSubmit}>
+        <div className="form-grid two-columns">
+          <label>
+            Title
+            <input
+              type="text"
+              name="title"
+              value={formData.title}
+              onChange={handleChange}
+              placeholder="Example: Meeting agenda document"
+            />
+          </label>
 
-      <label>
-        Document Type
-        <select
-          name="document_type"
-          value={formData.document_type}
-          onChange={handleChange}
-        >
-          <option value="Agenda">Agenda</option>
-          <option value="Minutes">Minutes</option>
-          <option value="Report">Report</option>
-          <option value="Presentation">Presentation</option>
-          <option value="Supporting Document">Supporting Document</option>
-          <option value="Other">Other</option>
-        </select>
-      </label>
+          <label>
+            Document Type
+            <select
+              name="document_type"
+              value={formData.document_type}
+              onChange={handleChange}
+            >
+              <option value="Agenda">Agenda</option>
+              <option value="Minutes">Minutes</option>
+              <option value="Report">Report</option>
+              <option value="Presentation">Presentation</option>
+              <option value="Supporting Document">Supporting Document</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
 
-      <label>
-        Description
-        <textarea
-          name="description"
-          value={formData.description}
-          onChange={handleChange}
-          placeholder="Brief description of the document"
-        />
-      </label>
+          <label>
+            File
+            <input type="file" name="file" onChange={handleFileChange} />
+          </label>
+        </div>
 
-      <label>
-        File
-        <input type="file" name="file" onChange={handleFileChange} />
-      </label>
+        <div className="form-grid one-column">
+          <label>
+            Description
+            <textarea
+              name="description"
+              value={formData.description}
+              onChange={handleChange}
+              placeholder="Brief description of the document"
+            />
+          </label>
+        </div>
 
-      <button type="submit" disabled={isSubmitting}>
-        {isSubmitting ? "Uploading..." : "Upload Document"}
-      </button>
-    </form>
+        {selectedFile && (
+          <p className="selected-file-note">
+            Selected file: <strong>{selectedFile.name}</strong>
+          </p>
+        )}
+
+        <div className="modern-form-actions">
+          <button
+            type="submit"
+            className="primary-action-button"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? "Uploading..." : "Upload Document"}
+          </button>
+        </div>
+      </form>
+    </section>
   );
 }
 

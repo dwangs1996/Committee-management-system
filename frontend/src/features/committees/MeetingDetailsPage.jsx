@@ -156,19 +156,23 @@ function MeetingDetailsPage({ meeting, onBack }) {
   return (
     <main className="committees-page">
       <header className="meeting-details-hero">
-  <div>
-    <p className="committees-eyebrow">Meeting Details</p>
-    <h1>{meeting.title}</h1>
-    <p className="committees-subtitle">
-      Meeting date: {meeting.meeting_date} · Venue:{" "}
-      {meeting.venue || "Not set"}
-    </p>
-  </div>
+        <div>
+          <p className="committees-eyebrow">Meeting Details</p>
+          <h1>{meeting.title}</h1>
+          <p className="committees-subtitle">
+            Meeting date: {meeting.meeting_date} · Venue:{" "}
+            {meeting.venue || "Not set"}
+          </p>
+        </div>
 
-  <button type="button" className="secondary-action-button" onClick={onBack}>
-    Back to Committee
-  </button>
-</header>
+        <button
+          type="button"
+          className="secondary-action-button"
+          onClick={onBack}
+        >
+          Back to Committee
+        </button>
+      </header>
 
       {error && <p className="error-message">{error}</p>}
 
@@ -249,27 +253,54 @@ function MeetingDetailsPage({ meeting, onBack }) {
       )}
 
       {showReport && (
-        <section className="committees-list">
-          <h2>Meeting Report</h2>
+        <section className="meeting-report-card">
+          <div className="meeting-report-header">
+            <div>
+              <p className="form-eyebrow">Printable Report</p>
+              <h2>Meeting Report</h2>
+              <p>
+                A structured summary of meeting information, agenda items,
+                decisions, action items, and supporting documents.
+              </p>
+            </div>
 
-          <div className="report-block">
-            <h3>Meeting Information</h3>
-            <p>
-              <strong>Title:</strong> {meeting.title}
-            </p>
-            <p>
-              <strong>Date:</strong> {meeting.meeting_date}
-            </p>
-            <p>
-              <strong>Venue:</strong> {meeting.venue || "Not specified"}
-            </p>
-            <p>
-              <strong>Status:</strong> {meeting.status}
-            </p>
+            <div className="meeting-report-status">
+              <span
+                className={`committee-status-badge ${meeting.status.toLowerCase()}`}
+              >
+                {meeting.status}
+              </span>
+            </div>
           </div>
 
-          <div className="report-block">
-            <h3>Agenda Items</h3>
+          <div className="report-block report-info-block">
+            <h3>Meeting Information</h3>
+
+            <div className="report-info-grid">
+              <div>
+                <span>Title</span>
+                <strong>{meeting.title}</strong>
+              </div>
+
+              <div>
+                <span>Date</span>
+                <strong>{meeting.meeting_date}</strong>
+              </div>
+
+              <div>
+                <span>Venue</span>
+                <strong>{meeting.venue || "Not specified"}</strong>
+              </div>
+
+              <div>
+                <span>Status</span>
+                <strong>{meeting.status}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div className="report-block report-section-block">
+            <h3>01. Agenda Items</h3>
             {agendas.length === 0 ? (
               <p>No agenda items recorded.</p>
             ) : (
@@ -284,8 +315,8 @@ function MeetingDetailsPage({ meeting, onBack }) {
             )}
           </div>
 
-          <div className="report-block">
-            <h3>Decisions</h3>
+          <div className="report-block report-section-block">
+            <h3>02. Decisions</h3>
             {decisions.length === 0 ? (
               <p>No decisions recorded.</p>
             ) : (
@@ -302,8 +333,8 @@ function MeetingDetailsPage({ meeting, onBack }) {
             )}
           </div>
 
-          <div className="report-block">
-            <h3>Action Items</h3>
+          <div className="report-block report-section-block">
+            <h3>03. Action Items</h3>
             {actionItems.length === 0 ? (
               <p>No action items recorded.</p>
             ) : (
@@ -321,8 +352,8 @@ function MeetingDetailsPage({ meeting, onBack }) {
             )}
           </div>
 
-          <div className="report-block">
-            <h3>Uploaded Documents</h3>
+          <div className="report-block report-section-block">
+            <h3>04. Uploaded Documents</h3>
             {documents.length === 0 ? (
               <p>No documents uploaded.</p>
             ) : (
@@ -337,12 +368,15 @@ function MeetingDetailsPage({ meeting, onBack }) {
       )}
 
       <section className="committees-list meeting-section-card">
-  <div className="committees-table-header">
-    <div>
-      <h2>Agenda Items</h2>
-      <p>{agendas.length} agenda item{agendas.length === 1 ? "" : "s"} recorded</p>
-    </div>
-  </div>
+        <div className="committees-table-header">
+          <div>
+            <h2>Agenda Items</h2>
+            <p>
+              {agendas.length} agenda item{agendas.length === 1 ? "" : "s"}{" "}
+              recorded
+            </p>
+          </div>
+        </div>
 
         {agendas.length === 0 ? (
           <p>No agenda items added yet.</p>
@@ -364,10 +398,12 @@ function MeetingDetailsPage({ meeting, onBack }) {
                   <td>{agenda.title}</td>
                   <td>{agenda.description || "-"}</td>
                   <td>
-  <span className={`committee-status-badge ${agenda.status.toLowerCase()}`}>
-    {agenda.status}
-  </span>
-</td>
+                    <span
+                      className={`committee-status-badge ${agenda.status.toLowerCase()}`}
+                    >
+                      {agenda.status}
+                    </span>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -376,14 +412,15 @@ function MeetingDetailsPage({ meeting, onBack }) {
       </section>
 
       <section className="committees-list meeting-section-card">
-  <div className="committees-table-header">
-    <div>
-      <h2>Decisions / Resolutions</h2>
-      <p>
-        {decisions.length} decision{decisions.length === 1 ? "" : "s"} recorded
-      </p>
-    </div>
-  </div>
+        <div className="committees-table-header">
+          <div>
+            <h2>Decisions / Resolutions</h2>
+            <p>
+              {decisions.length} decision{decisions.length === 1 ? "" : "s"}{" "}
+              recorded
+            </p>
+          </div>
+        </div>
 
         {decisions.length === 0 ? (
           <p>No decisions added yet.</p>
@@ -411,10 +448,12 @@ function MeetingDetailsPage({ meeting, onBack }) {
                       : "-"}
                   </td>
                   <td>
-  <span className={`committee-status-badge ${decision.status.toLowerCase()}`}>
-    {decision.status}
-  </span>
-</td>
+                    <span
+                      className={`committee-status-badge ${decision.status.toLowerCase()}`}
+                    >
+                      {decision.status}
+                    </span>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -423,15 +462,15 @@ function MeetingDetailsPage({ meeting, onBack }) {
       </section>
 
       <section className="committees-list meeting-section-card">
-  <div className="committees-table-header">
-    <div>
-      <h2>Action Items</h2>
-      <p>
-        {actionItems.length} action item
-        {actionItems.length === 1 ? "" : "s"} tracked
-      </p>
-    </div>
-  </div>
+        <div className="committees-table-header">
+          <div>
+            <h2>Action Items</h2>
+            <p>
+              {actionItems.length} action item
+              {actionItems.length === 1 ? "" : "s"} tracked
+            </p>
+          </div>
+        </div>
 
         {actionItems.length === 0 ? (
           <p>No action items added yet.</p>
@@ -461,10 +500,12 @@ function MeetingDetailsPage({ meeting, onBack }) {
                   </td>
                   <td>{item.priority}</td>
                   <td>
-  <span className={`committee-status-badge ${item.status.toLowerCase()}`}>
-    {item.status}
-  </span>
-</td>
+                    <span
+                      className={`committee-status-badge ${item.status.toLowerCase()}`}
+                    >
+                      {item.status}
+                    </span>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -473,14 +514,15 @@ function MeetingDetailsPage({ meeting, onBack }) {
       </section>
 
       <section className="committees-list meeting-section-card">
-  <div className="committees-table-header">
-    <div>
-      <h2>Meeting Documents</h2>
-      <p>
-        {documents.length} document{documents.length === 1 ? "" : "s"} uploaded
-      </p>
-    </div>
-  </div>
+        <div className="committees-table-header">
+          <div>
+            <h2>Meeting Documents</h2>
+            <p>
+              {documents.length} document{documents.length === 1 ? "" : "s"}{" "}
+              uploaded
+            </p>
+          </div>
+        </div>
 
         {documents.length === 0 ? (
           <p>No document records added yet.</p>

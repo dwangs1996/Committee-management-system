@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { addCommitteeMember } from "./committeesApi";
 
-function AddCommitteeMemberForm({ committeeId, users, onMemberAdded, onCancel }) {
+function AddCommitteeMemberForm({
+  committeeId,
+  users,
+  onMemberAdded,
+  onCancel,
+}) {
   const [formData, setFormData] = useState({
     user_id: "",
     committee_role: "Member",
@@ -39,77 +44,115 @@ function AddCommitteeMemberForm({ committeeId, users, onMemberAdded, onCancel })
   }
 
   return (
-    <section className="add-member-form">
-      <h2>Add Committee Member</h2>
+    <section className="modern-form-card">
+      <div className="modern-form-header">
+        <div>
+          <p className="form-eyebrow">Committee Membership</p>
+          <h2>Add Committee Member</h2>
+          <p>
+            Assign a user to this committee with role, appointment dates, and
+            membership status.
+          </p>
+        </div>
+      </div>
 
-      <form onSubmit={handleSubmit}>
-        <label>User</label>
-        <select
-          name="user_id"
-          value={formData.user_id}
-          onChange={handleChange}
-          required
-        >
-          <option value="">Select user</option>
-          {users.map((user) => (
-            <option key={user.id} value={user.id}>
-              {user.full_name} - {user.email}
-            </option>
-          ))}
-        </select>
+      <form className="modern-form" onSubmit={handleSubmit}>
+        <div className="form-grid two-columns">
+          <label>
+            User
+            <select
+              name="user_id"
+              value={formData.user_id}
+              onChange={handleChange}
+              required
+            >
+              <option value="">Select user</option>
+              {users.map((user) => (
+                <option key={user.id} value={user.id}>
+                  {user.full_name} - {user.email}
+                </option>
+              ))}
+            </select>
+          </label>
 
-        <label>Committee Role</label>
-        <select
-          name="committee_role"
-          value={formData.committee_role}
-          onChange={handleChange}
-          required
-        >
-          <option value="Chairperson">Chairperson</option>
-          <option value="Member Secretary">Member Secretary</option>
-          <option value="Member">Member</option>
-          <option value="Observer">Observer</option>
-          <option value="External Member">External Member</option>
-        </select>
+          <label>
+            Committee Role
+            <select
+              name="committee_role"
+              value={formData.committee_role}
+              onChange={handleChange}
+              required
+            >
+              <option value="Chairperson">Chairperson</option>
+              <option value="Member Secretary">Member Secretary</option>
+              <option value="Member">Member</option>
+              <option value="Observer">Observer</option>
+              <option value="External Member">External Member</option>
+            </select>
+          </label>
 
-        <label>Appointment Date</label>
-        <input
-          name="appointment_date"
-          type="date"
-          value={formData.appointment_date}
-          onChange={handleChange}
-        />
+          <label>
+            Appointment Date
+            <input
+              name="appointment_date"
+              type="date"
+              value={formData.appointment_date}
+              onChange={handleChange}
+            />
+          </label>
 
-        <label>Expiry Date</label>
-        <input
-          name="expiry_date"
-          type="date"
-          value={formData.expiry_date}
-          onChange={handleChange}
-        />
+          <label>
+            Expiry Date
+            <input
+              name="expiry_date"
+              type="date"
+              value={formData.expiry_date}
+              onChange={handleChange}
+            />
+          </label>
 
-        <label>Status</label>
-        <select name="status" value={formData.status} onChange={handleChange}>
-          <option value="Active">Active</option>
-          <option value="Ended">Ended</option>
-          <option value="Removed">Removed</option>
-        </select>
+          <label>
+            Status
+            <select
+              name="status"
+              value={formData.status}
+              onChange={handleChange}
+            >
+              <option value="Active">Active</option>
+              <option value="Ended">Ended</option>
+              <option value="Removed">Removed</option>
+            </select>
+          </label>
+        </div>
 
-        <label>Remarks</label>
-        <textarea
-          name="remarks"
-          value={formData.remarks}
-          onChange={handleChange}
-        />
+        <div className="form-grid one-column">
+          <label>
+            Remarks
+            <textarea
+              name="remarks"
+              value={formData.remarks}
+              onChange={handleChange}
+              placeholder="Optional notes about the committee member"
+            />
+          </label>
+        </div>
 
         {error && <p className="committees-error">{error}</p>}
 
-        <div className="form-actions">
-          <button type="submit" disabled={saving}>
+        <div className="modern-form-actions">
+          <button
+            type="submit"
+            className="primary-action-button"
+            disabled={saving}
+          >
             {saving ? "Saving..." : "Add Member"}
           </button>
 
-          <button type="button" onClick={onCancel}>
+          <button
+            type="button"
+            className="secondary-action-button"
+            onClick={onCancel}
+          >
             Cancel
           </button>
         </div>

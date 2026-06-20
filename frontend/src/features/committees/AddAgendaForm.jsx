@@ -44,55 +44,79 @@ function AddAgendaForm({ onCreateAgenda }) {
   }
 
   return (
-    <form className="committee-form" onSubmit={handleSubmit}>
-      <h3>Add Agenda Item</h3>
+    <section className="modern-form-card">
+      <div className="modern-form-header">
+        <div>
+          <p className="form-eyebrow">Meeting Agenda</p>
+          <h2>Add Agenda Item</h2>
+          <p>
+            Add a discussion item with order, description, and current status.
+          </p>
+        </div>
+      </div>
 
-      <label>
-        Title
-        <input
-          type="text"
-          name="title"
-          value={formData.title}
-          onChange={handleChange}
-          placeholder="Example: Review previous meeting decisions"
-        />
-      </label>
+      <form className="modern-form" onSubmit={handleSubmit}>
+        <div className="form-grid two-columns">
+          <label>
+            Title
+            <input
+              type="text"
+              name="title"
+              value={formData.title}
+              onChange={handleChange}
+              placeholder="Example: Review previous meeting decisions"
+            />
+          </label>
 
-      <label>
-        Description
-        <textarea
-          name="description"
-          value={formData.description}
-          onChange={handleChange}
-          placeholder="Brief description of this agenda item"
-        />
-      </label>
+          <label>
+            Order
+            <input
+              type="number"
+              name="agenda_order"
+              min="1"
+              value={formData.agenda_order}
+              onChange={handleChange}
+            />
+          </label>
 
-      <label>
-        Order
-        <input
-          type="number"
-          name="agenda_order"
-          min="1"
-          value={formData.agenda_order}
-          onChange={handleChange}
-        />
-      </label>
+          <label>
+            Status
+            <select
+              name="status"
+              value={formData.status}
+              onChange={handleChange}
+            >
+              <option value="Pending">Pending</option>
+              <option value="Discussed">Discussed</option>
+              <option value="Deferred">Deferred</option>
+              <option value="Closed">Closed</option>
+            </select>
+          </label>
+        </div>
 
-      <label>
-        Status
-        <select name="status" value={formData.status} onChange={handleChange}>
-          <option value="Pending">Pending</option>
-          <option value="Discussed">Discussed</option>
-          <option value="Deferred">Deferred</option>
-          <option value="Closed">Closed</option>
-        </select>
-      </label>
+        <div className="form-grid one-column">
+          <label>
+            Description
+            <textarea
+              name="description"
+              value={formData.description}
+              onChange={handleChange}
+              placeholder="Brief description of this agenda item"
+            />
+          </label>
+        </div>
 
-      <button type="submit" disabled={isSubmitting}>
-        {isSubmitting ? "Adding..." : "Add Agenda Item"}
-      </button>
-    </form>
+        <div className="modern-form-actions">
+          <button
+            type="submit"
+            className="primary-action-button"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? "Adding..." : "Add Agenda Item"}
+          </button>
+        </div>
+      </form>
+    </section>
   );
 }
 
