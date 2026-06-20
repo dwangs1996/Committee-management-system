@@ -52,84 +52,116 @@ function CreateCommitteeForm({ onCommitteeCreated, onCancel }) {
   }
 
   return (
-    <section className="create-committee-form">
-      <h2>Create Committee</h2>
+  <section className="modern-form-card">
+    <div className="modern-form-header">
+      <div>
+        <p className="form-eyebrow">Committee Setup</p>
+        <h2>Create Committee</h2>
+        <p>
+          Register a new committee with its purpose, department, timeline, and status.
+        </p>
+      </div>
+    </div>
 
-      <form onSubmit={handleSubmit}>
-        <label>Committee Name</label>
-        <input
-          name="name"
-          value={formData.name}
-          onChange={handleChange}
-          required
-        />
+    <form className="modern-form" onSubmit={handleSubmit}>
+      <div className="form-grid two-columns">
+        <label>
+          Committee Name
+          <input
+            name="name"
+            value={formData.name}
+            onChange={handleChange}
+            placeholder="Enter committee name"
+            required
+          />
+        </label>
 
-        <label>Committee Type</label>
-        <input
-          name="committee_type"
-          value={formData.committee_type}
-          onChange={handleChange}
-          placeholder="Standing Committee, Ad-hoc Committee, etc."
-        />
+        <label>
+          Committee Type
+          <input
+            name="committee_type"
+            value={formData.committee_type}
+            onChange={handleChange}
+            placeholder="Standing Committee, Ad-hoc Committee, etc."
+          />
+        </label>
 
-        <label>Description</label>
-        <textarea
-          name="description"
-          value={formData.description}
-          onChange={handleChange}
-        />
+        <label>
+          Department
+          <input
+            name="department"
+            value={formData.department}
+            onChange={handleChange}
+            placeholder="Department or unit"
+          />
+        </label>
 
-        <label>Purpose</label>
-        <textarea
-          name="purpose"
-          value={formData.purpose}
-          onChange={handleChange}
-        />
+        <label>
+          Status
+          <select name="status" value={formData.status} onChange={handleChange}>
+            <option value="Active">Active</option>
+            <option value="Expired">Expired</option>
+            <option value="Archived">Archived</option>
+          </select>
+        </label>
 
-        <label>Department</label>
-        <input
-          name="department"
-          value={formData.department}
-          onChange={handleChange}
-        />
+        <label>
+          Start Date
+          <input
+            name="start_date"
+            type="date"
+            value={formData.start_date}
+            onChange={handleChange}
+          />
+        </label>
 
-        <label>Start Date</label>
-        <input
-          name="start_date"
-          type="date"
-          value={formData.start_date}
-          onChange={handleChange}
-        />
+        <label>
+          End Date
+          <input
+            name="end_date"
+            type="date"
+            value={formData.end_date}
+            onChange={handleChange}
+          />
+        </label>
+      </div>
 
-        <label>End Date</label>
-        <input
-          name="end_date"
-          type="date"
-          value={formData.end_date}
-          onChange={handleChange}
-        />
+      <div className="form-grid one-column">
+        <label>
+          Description
+          <textarea
+            name="description"
+            value={formData.description}
+            onChange={handleChange}
+            placeholder="Briefly describe this committee"
+          />
+        </label>
 
-        <label>Status</label>
-        <select name="status" value={formData.status} onChange={handleChange}>
-          <option value="Active">Active</option>
-          <option value="Expired">Expired</option>
-          <option value="Archived">Archived</option>
-        </select>
+        <label>
+          Purpose
+          <textarea
+            name="purpose"
+            value={formData.purpose}
+            onChange={handleChange}
+            placeholder="State the main purpose of this committee"
+          />
+        </label>
+      </div>
 
-        {error && <p className="committees-error">{error}</p>}
+      {error && <p className="committees-error">{error}</p>}
 
-        <div className="form-actions">
-          <button type="submit" disabled={saving}>
-            {saving ? "Saving..." : "Create Committee"}
-          </button>
+      <div className="modern-form-actions">
+        <button type="submit" className="primary-action-button" disabled={saving}>
+          {saving ? "Saving..." : "Create Committee"}
+        </button>
 
-          <button type="button" onClick={onCancel}>
-            Cancel
-          </button>
-        </div>
-      </form>
-    </section>
-  );
+        <button type="button" className="secondary-action-button" onClick={onCancel}>
+          Cancel
+        </button>
+      </div>
+    </form>
+  </section>
+);
 }
 
 export default CreateCommitteeForm;

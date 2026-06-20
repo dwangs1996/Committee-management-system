@@ -52,81 +52,118 @@ function AddMeetingForm({ committeeId, onMeetingCreated, onCancel }) {
   }
 
   return (
-    <section className="add-meeting-form">
-      <h2>Create Meeting</h2>
+  <section className="modern-form-card">
+    <div className="modern-form-header">
+      <div>
+        <p className="form-eyebrow">Meeting Setup</p>
+        <h2>Create Meeting</h2>
+        <p>
+          Schedule a committee meeting with date, time, venue, agenda, and status.
+        </p>
+      </div>
+    </div>
 
-      <form onSubmit={handleSubmit}>
-        <label>Meeting Title</label>
-        <input
-          name="title"
-          value={formData.title}
-          onChange={handleChange}
-          required
-        />
+    <form className="modern-form" onSubmit={handleSubmit}>
+      <div className="form-grid two-columns">
+        <label>
+          Meeting Title
+          <input
+            name="title"
+            value={formData.title}
+            onChange={handleChange}
+            placeholder="Enter meeting title"
+            required
+          />
+        </label>
 
-        <label>Meeting Date</label>
-        <input
-          name="meeting_date"
-          type="date"
-          value={formData.meeting_date}
-          onChange={handleChange}
-          required
-        />
+        <label>
+          Meeting Date
+          <input
+            name="meeting_date"
+            type="date"
+            value={formData.meeting_date}
+            onChange={handleChange}
+            required
+          />
+        </label>
 
-        <label>Start Time</label>
-        <input
-          name="start_time"
-          type="time"
-          value={formData.start_time}
-          onChange={handleChange}
-        />
+        <label>
+          Start Time
+          <input
+            name="start_time"
+            type="time"
+            value={formData.start_time}
+            onChange={handleChange}
+          />
+        </label>
 
-        <label>End Time</label>
-        <input
-          name="end_time"
-          type="time"
-          value={formData.end_time}
-          onChange={handleChange}
-        />
+        <label>
+          End Time
+          <input
+            name="end_time"
+            type="time"
+            value={formData.end_time}
+            onChange={handleChange}
+          />
+        </label>
 
-        <label>Venue</label>
-        <input name="venue" value={formData.venue} onChange={handleChange} />
+        <label>
+          Venue
+          <input
+            name="venue"
+            value={formData.venue}
+            onChange={handleChange}
+            placeholder="Meeting venue"
+          />
+        </label>
 
-        <label>Status</label>
-        <select name="status" value={formData.status} onChange={handleChange}>
-          <option value="Scheduled">Scheduled</option>
-          <option value="Completed">Completed</option>
-          <option value="Cancelled">Cancelled</option>
-        </select>
+        <label>
+          Status
+          <select name="status" value={formData.status} onChange={handleChange}>
+            <option value="Scheduled">Scheduled</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+            <option value="Postponed">Postponed</option>
+          </select>
+        </label>
+      </div>
 
-        <label>Agenda</label>
-        <textarea
-          name="agenda"
-          value={formData.agenda}
-          onChange={handleChange}
-        />
+      <div className="form-grid one-column">
+        <label>
+          Agenda
+          <textarea
+            name="agenda"
+            value={formData.agenda}
+            onChange={handleChange}
+            placeholder="Outline the meeting agenda"
+          />
+        </label>
 
-        <label>Minutes Summary</label>
-        <textarea
-          name="minutes_summary"
-          value={formData.minutes_summary}
-          onChange={handleChange}
-        />
+        <label>
+          Minutes Summary
+          <textarea
+            name="minutes_summary"
+            value={formData.minutes_summary}
+            onChange={handleChange}
+            placeholder="Optional meeting minutes summary"
+          />
+        </label>
+      </div>
 
-        {error && <p className="committees-error">{error}</p>}
+      {error && <p className="committees-error">{error}</p>}
 
-        <div className="form-actions">
-          <button type="submit" disabled={saving}>
-            {saving ? "Saving..." : "Create Meeting"}
-          </button>
+      <div className="modern-form-actions">
+        <button type="submit" className="primary-action-button" disabled={saving}>
+          {saving ? "Saving..." : "Create Meeting"}
+        </button>
 
-          <button type="button" onClick={onCancel}>
-            Cancel
-          </button>
-        </div>
-      </form>
-    </section>
-  );
+        <button type="button" className="secondary-action-button" onClick={onCancel}>
+          Cancel
+        </button>
+      </div>
+    </form>
+  </section>
+);
 }
 
 export default AddMeetingForm;

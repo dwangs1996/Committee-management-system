@@ -64,60 +64,91 @@ function EditUserForm({ user, onUpdateUser, onCancel }) {
   }
 
   return (
-    <form className="committee-form" onSubmit={handleSubmit}>
-      <h3>Edit User</h3>
+  <section className="modern-form-card">
+    <div className="modern-form-header">
+      <div>
+        <p className="form-eyebrow">User Administration</p>
+        <h2>Edit User</h2>
+        <p>Update user account details, assigned role, and active status.</p>
+      </div>
+    </div>
 
-      <label>
-        Full Name
-        <input
-          type="text"
-          name="full_name"
-          value={formData.full_name}
-          onChange={handleChange}
-        />
-      </label>
+    <form className="modern-form" onSubmit={handleSubmit}>
+      <div className="form-grid two-columns">
+        <label>
+          Full Name
+          <input
+            type="text"
+            name="full_name"
+            value={formData.full_name}
+            onChange={handleChange}
+            placeholder="Enter full name"
+          />
+        </label>
 
-      <label>
-        Email
-        <input
-          type="email"
-          name="email"
-          value={formData.email}
-          onChange={handleChange}
-        />
-      </label>
+        <label>
+          Email
+          <input
+            type="email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            placeholder="name@example.com"
+          />
+        </label>
 
-      <label>
-        Role
-        <select name="role_id" value={formData.role_id} onChange={handleChange}>
-          <option value={1}>Administrator</option>
-          <option value={2}>Committee Secretary</option>
-          <option value={3}>Committee Member</option>
-          <option value={4}>Viewer / Management</option>
-        </select>
-      </label>
+        <label>
+          Role
+          <select
+            name="role_id"
+            value={formData.role_id}
+            onChange={handleChange}
+          >
+            <option value={1}>Administrator</option>
+            <option value={2}>Committee Secretary</option>
+            <option value={3}>Committee Member</option>
+            <option value={4}>Viewer / Management</option>
+          </select>
+        </label>
 
-      <label>
-        <input
-          type="checkbox"
-          name="is_active"
-          checked={formData.is_active}
-          onChange={handleChange}
-        />
-        Active user
-      </label>
+        <label>
+          Status
+          <select
+            name="is_active"
+            value={String(formData.is_active)}
+            onChange={(event) =>
+              setFormData({
+                ...formData,
+                is_active: event.target.value === "true",
+              })
+            }
+          >
+            <option value="true">Active</option>
+            <option value="false">Inactive</option>
+          </select>
+        </label>
+      </div>
 
-      <div className="form-toggle-row">
-        <button type="submit" disabled={isSubmitting}>
+      <div className="modern-form-actions">
+        <button
+          type="submit"
+          className="primary-action-button"
+          disabled={isSubmitting}
+        >
           {isSubmitting ? "Saving..." : "Save User Changes"}
         </button>
 
-        <button type="button" onClick={onCancel}>
+        <button
+          type="button"
+          className="secondary-action-button"
+          onClick={onCancel}
+        >
           Cancel
         </button>
       </div>
     </form>
-  );
+  </section>
+);
 }
 
 export default EditUserForm;

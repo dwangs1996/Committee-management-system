@@ -49,92 +49,115 @@ function EditCommitteeForm({ committee, onUpdateCommittee }) {
   }
 
   return (
-    <form className="committee-form" onSubmit={handleSubmit}>
-      <h3>Edit Committee</h3>
+  <section className="modern-form-card">
+    <div className="modern-form-header">
+      <div>
+        <p className="form-eyebrow">Committee Setup</p>
+        <h2>Edit Committee</h2>
+        <p>Update committee information, timeline, purpose, and status.</p>
+      </div>
+    </div>
 
-      <label>
-        Committee Name
-        <input
-          type="text"
-          name="name"
-          value={formData.name}
-          onChange={handleChange}
-        />
-      </label>
+    <form className="modern-form" onSubmit={handleSubmit}>
+      <div className="form-grid two-columns">
+        <label>
+          Committee Name
+          <input
+            type="text"
+            name="name"
+            value={formData.name}
+            onChange={handleChange}
+            placeholder="Enter committee name"
+          />
+        </label>
 
-      <label>
-        Committee Type
-        <input
-          type="text"
-          name="committee_type"
-          value={formData.committee_type}
-          onChange={handleChange}
-        />
-      </label>
+        <label>
+          Committee Type
+          <input
+            type="text"
+            name="committee_type"
+            value={formData.committee_type}
+            onChange={handleChange}
+            placeholder="Standing Committee, Ad-hoc Committee, etc."
+          />
+        </label>
 
-      <label>
-        Description
-        <textarea
-          name="description"
-          value={formData.description}
-          onChange={handleChange}
-        />
-      </label>
+        <label>
+          Department
+          <input
+            type="text"
+            name="department"
+            value={formData.department}
+            onChange={handleChange}
+            placeholder="Department or unit"
+          />
+        </label>
 
-      <label>
-        Purpose
-        <textarea
-          name="purpose"
-          value={formData.purpose}
-          onChange={handleChange}
-        />
-      </label>
+        <label>
+          Status
+          <select name="status" value={formData.status} onChange={handleChange}>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+            <option value="Completed">Completed</option>
+            <option value="Archived">Archived</option>
+          </select>
+        </label>
 
-      <label>
-        Department
-        <input
-          type="text"
-          name="department"
-          value={formData.department}
-          onChange={handleChange}
-        />
-      </label>
+        <label>
+          Start Date
+          <input
+            type="date"
+            name="start_date"
+            value={formData.start_date}
+            onChange={handleChange}
+          />
+        </label>
 
-      <label>
-        Start Date
-        <input
-          type="date"
-          name="start_date"
-          value={formData.start_date}
-          onChange={handleChange}
-        />
-      </label>
+        <label>
+          End Date
+          <input
+            type="date"
+            name="end_date"
+            value={formData.end_date}
+            onChange={handleChange}
+          />
+        </label>
+      </div>
 
-      <label>
-        End Date
-        <input
-          type="date"
-          name="end_date"
-          value={formData.end_date}
-          onChange={handleChange}
-        />
-      </label>
+      <div className="form-grid one-column">
+        <label>
+          Description
+          <textarea
+            name="description"
+            value={formData.description}
+            onChange={handleChange}
+            placeholder="Briefly describe this committee"
+          />
+        </label>
 
-      <label>
-        Status
-        <select name="status" value={formData.status} onChange={handleChange}>
-          <option value="Active">Active</option>
-          <option value="Inactive">Inactive</option>
-          <option value="Completed">Completed</option>
-          <option value="Archived">Archived</option>
-        </select>
-      </label>
+        <label>
+          Purpose
+          <textarea
+            name="purpose"
+            value={formData.purpose}
+            onChange={handleChange}
+            placeholder="State the main purpose of this committee"
+          />
+        </label>
+      </div>
 
-      <button type="submit" disabled={isSubmitting}>
-        {isSubmitting ? "Saving..." : "Save Committee Changes"}
-      </button>
+      <div className="modern-form-actions">
+        <button
+          type="submit"
+          className="primary-action-button"
+          disabled={isSubmitting}
+        >
+          {isSubmitting ? "Saving..." : "Save Committee Changes"}
+        </button>
+      </div>
     </form>
-  );
+  </section>
+);
 }
 
 export default EditCommitteeForm;

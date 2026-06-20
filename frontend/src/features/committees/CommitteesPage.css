@@ -878,3 +878,94 @@
   background: rgba(88, 89, 91, 0.14);
   color: #58595b;
 }
+
+/*Add modern form CSS for create committees*/
+.modern-form-card {
+  max-width: 1100px;
+  margin: 0 auto 24px;
+  padding: 26px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid rgba(88, 89, 91, 0.14);
+  box-shadow: 0 12px 28px rgba(88, 89, 91, 0.1);
+}
+
+.modern-form-header {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(88, 89, 91, 0.14);
+}
+
+.form-eyebrow {
+  margin: 0 0 6px;
+  color: #a07a43;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.modern-form-header h2 {
+  margin: 0 0 6px;
+  color: #111827;
+}
+
+.modern-form-header p {
+  margin: 0;
+  color: #58595b;
+}
+
+.modern-form {
+  display: grid;
+  gap: 18px;
+}
+
+.form-grid.two-columns {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.form-grid.one-column {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.modern-form label {
+  display: grid;
+  gap: 7px;
+  color: #374151;
+  font-weight: 700;
+}
+
+.modern-form input,
+.modern-form select,
+.modern-form textarea {
+  min-height: 42px;
+  border-radius: 10px;
+  border: 1px solid rgba(88, 89, 91, 0.25);
+  padding: 9px 12px;
+  background: #ffffff;
+}
+
+.modern-form textarea {
+  min-height: 95px;
+  resize: vertical;
+}
+
+.modern-form input:focus,
+.modern-form select:focus,
+.modern-form textarea:focus {
+  outline: none;
+  border-color: #92c5f7;
+  box-shadow: 0 0 0 3px rgba(146, 197, 247, 0.25);
+}
+
+.modern-form-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-top: 4px;
+}
