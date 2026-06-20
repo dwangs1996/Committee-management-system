@@ -442,3 +442,19 @@
   min-width: 110px;
   width: 110px;
 }
+
+.table-link-button.danger {
+  color: #b42318;
+}
+
+.table-link-button.danger:hover {
+  color: #7a271a;
+}
+
+.table-link-button.success {
+  color: #067647;
+}
+
+.table-link-button.success:hover {
+  color: #085d3a;
+}
