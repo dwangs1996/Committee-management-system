@@ -167,3 +167,78 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+th,
+td {
+  padding: 12px 14px;
+  text-align: left;
+}
+
+th {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+td {
+  max-width: 260px;
+}
+
+td button {
+  white-space: nowrap;
+}
+
+.table-actions,
+.users-header-actions,
+.committees-header-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+
+//Improve page card spacing
+.users-card,
+.committees-list,
+.dashboard-card,
+.report-card {
+  overflow-x: auto;
+}
+
+.users-page,
+.committees-page,
+.dashboard-page,
+.reports-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.users-header,
+.committees-header,
+.dashboard-header,
+.reports-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.users-header h1,
+.committees-header h1,
+.dashboard-header h1,
+.reports-header h1 {
+  margin: 0 0 6px;
+}
+
+.users-header p,
+.committees-header p,
+.dashboard-header p,
+.reports-header p {
+  margin: 0;
+  color: #58595b;
+}
+
+
+
