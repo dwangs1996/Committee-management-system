@@ -3,9 +3,10 @@ import { loginUser } from "./authApi";
 import "./LoginPage.css";
 
 function LoginPage({ onLoginSuccess }) {
-  const [email, setEmail] = useState("admin@cms.local");
+  const [email, setEmail] = useState("sangaywangdi.ovc@rub.edu.bt");
   const [password, setPassword] = useState("admin123");
   const [error, setError] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [user, setUser] = useState(null);
   const [token, setToken] = useState("");
 
@@ -33,27 +34,66 @@ function LoginPage({ onLoginSuccess }) {
   }
 
   return (
-    <main className="login-page">
+  <main className="login-page">
+    <section className="login-shell">
+      <div className="login-brand-panel">
+        <div className="login-logo-mark">CMS</div>
+
+        <div>
+          <p className="login-eyebrow">Committee Portal</p>
+          <h1>Committee Management System</h1>
+          <p className="login-brand-text">
+            A secure platform for managing committees, meetings, decisions,
+            action items, documents, and reports.
+          </p>
+        </div>
+
+        <div className="login-feature-list">
+          <span>Committee records</span>
+          <span>Meeting reports</span>
+          <span>Action tracking</span>
+        </div>
+      </div>
+
       <section className="login-card">
-        <h1>Committee Management System</h1>
-        <h2>Login</h2>
+        <div className="login-card-header">
+          <div className="login-small-logo">CMS</div>
+          <div>
+            <h2>Welcome back</h2>
+            <p>Sign in to continue to your dashboard.</p>
+          </div>
+        </div>
 
-        <form onSubmit={handleSubmit}>
-          <label>Email</label>
-          <input
-            type="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            placeholder="Enter email"
-          />
+        <form className="login-form" onSubmit={handleSubmit}>
+          <label>
+            Email
+            <input
+              type="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder="Enter email"
+            />
+          </label>
 
-          <label>Password</label>
-          <input
-            type="password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            placeholder="Enter password"
-          />
+          <label>
+  Password
+  <div className="password-field">
+    <input
+      type={showPassword ? "text" : "password"}
+      value={password}
+      onChange={(event) => setPassword(event.target.value)}
+      placeholder="Enter password"
+    />
+
+    <button
+      type="button"
+      className="password-toggle"
+      onClick={() => setShowPassword(!showPassword)}
+    >
+      {showPassword ? "Hide" : "Show"}
+    </button>
+  </div>
+</label>
 
           <button type="submit">Login</button>
         </form>
@@ -73,8 +113,9 @@ function LoginPage({ onLoginSuccess }) {
           </div>
         )}
       </section>
-    </main>
-  );
+    </section>
+  </main>
+);
 }
 
 export default LoginPage;
