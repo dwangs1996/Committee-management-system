@@ -39,22 +39,37 @@ function MeetingsPage({ onBack, onSelectMeeting }) {
 
   return (
     <main className="committees-page">
-      <div className="committees-header">
+      <header className="meetings-hero">
         <div>
+          <p className="committees-eyebrow">Meetings</p>
           <h1>All Meetings</h1>
-          <p>View meetings across all committees.</p>
+          <p className="committees-subtitle">
+            View, search, and open meetings across all committees.
+          </p>
         </div>
 
-        <button type="button" onClick={onBack}>
+        <button
+          type="button"
+          className="secondary-action-button"
+          onClick={onBack}
+        >
           Back to Dashboard
         </button>
-      </div>
+      </header>
 
       {error && <p className="error-message">{error}</p>}
 
-      <section className="committees-list">
-        <h2>Meetings</h2>
-        <div className="filter-row">
+      <section className="committees-list meeting-section-card">
+        <div className="committees-table-header">
+          <div>
+            <h2>Meetings</h2>
+            <p>
+              {filteredMeetings.length} meeting
+              {filteredMeetings.length === 1 ? "" : "s"} found
+            </p>
+          </div>
+        </div>
+        <div className="committees-toolbar">
           <label>
             Filter by Status
             <select
@@ -68,9 +83,7 @@ function MeetingsPage({ onBack, onSelectMeeting }) {
               <option value="Postponed">Postponed</option>
             </select>
           </label>
-        </div>
 
-        <div className="filter-row">
           <label>
             Search Meetings
             <input
@@ -107,7 +120,13 @@ function MeetingsPage({ onBack, onSelectMeeting }) {
                   <td>{meeting.committee_id}</td>
                   <td>{meeting.meeting_date}</td>
                   <td>{meeting.venue || "-"}</td>
-                  <td>{meeting.status}</td>
+                  <td>
+                    <span
+                      className={`committee-status-badge ${meeting.status.toLowerCase()}`}
+                    >
+                      {meeting.status}
+                    </span>
+                  </td>
                 </tr>
               ))}
             </tbody>
