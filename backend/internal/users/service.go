@@ -47,3 +47,7 @@ func (s *Service) UpdateUser(ctx context.Context, id int, req UpdateUserRequest)
 
 	return s.Repo.UpdateUser(ctx, id, req)
 }
+
+func (s *Service) ResetPassword(ctx context.Context, userID int, password string) error {
+	return s.Repo.ResetPassword(ctx, userID, password)
+}

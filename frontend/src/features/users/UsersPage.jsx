@@ -1,13 +1,20 @@
 import { useEffect, useState } from "react";
-import { createUser, getUsers, updateUser } from "./usersApi";
+import {
+  createUser,
+  getUsers,
+  updateUser,
+  resetUserPassword,
+} from "./usersApi";
 import CreateUserForm from "./CreateUserForm";
 import EditUserForm from "./EditUserForm";
+import ResetPasswordForm from "./ResetPasswordForm";
 import "./UsersPage.css";
 
 function UsersPage({ onBack }) {
   const [users, setUsers] = useState([]);
   const [error, setError] = useState("");
   const [selectedUser, setSelectedUser] = useState(null);
+  const [passwordResetUser, setPasswordResetUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [showCreateForm, setShowCreateForm] = useState(false);
 
@@ -53,6 +60,19 @@ function UsersPage({ onBack }) {
 
       setSelectedUser(null);
       alert("User updated successfully");
+    } catch (err) {
+      setError(err.message);
+      alert(err.message);
+    }
+  }
+
+  async function handleResetPassword(userId, password) {
+    try {
+      setError("");
+      await resetUserPassword(userId, password);
+
+      setPasswordResetUser(null);
+      alert("Password reset successfully");
     } catch (err) {
       setError(err.message);
       alert(err.message);
@@ -107,6 +127,14 @@ function UsersPage({ onBack }) {
         />
       )}
 
+      {passwordResetUser && (
+        <ResetPasswordForm
+          user={passwordResetUser}
+          onResetPassword={handleResetPassword}
+          onCancel={() => setPasswordResetUser(null)}
+        />
+      )}
+
       <section className="users-card">
         <div className="users-table-header">
           <div>
@@ -156,13 +184,23 @@ function UsersPage({ onBack }) {
                     </span>
                   </td>
                   <td>
-                    <button
-                      type="button"
-                      className="table-action-button"
-                      onClick={() => setSelectedUser(user)}
-                    >
-                      Edit
-                    </button>
+                    <div className="table-actions">
+                      <button
+                        type="button"
+                        className="table-action-button"
+                        onClick={() => setSelectedUser(user)}
+                      >
+                        Edit User
+                      </button>
+
+                      <button
+                        type="button"
+                        className="table-link-button"
+                        onClick={() => setPasswordResetUser(user)}
+                      >
+                        Reset password
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}

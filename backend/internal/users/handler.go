@@ -89,3 +89,26 @@ func (h *Handler) UpdateUser(c *gin.Context) {
 		"user":    user,
 	})
 }
+
+func (h *Handler) ResetPassword(c *gin.Context) {
+	userID, err := strconv.Atoi(c.Param("userId"))
+	if err != nil {
+		c.JSON(400, gin.H{"message": "Invalid user ID"})
+		return
+	}
+
+	var req ResetPasswordRequest
+
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(400, gin.H{"message": err.Error()})
+		return
+	}
+
+	err = h.Service.ResetPassword(c.Request.Context(), userID, req.Password)
+	if err != nil {
+		c.JSON(500, gin.H{"message": "Failed to reset password"})
+		return
+	}
+
+	c.JSON(200, gin.H{"message": "Password reset successfully"})
+}

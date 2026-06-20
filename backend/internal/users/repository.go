@@ -4,6 +4,7 @@ import (
 	"context"
 
 	"github.com/jackc/pgx/v5/pgxpool"
+	"golang.org/x/crypto/bcrypt"
 )
 
 type Repository struct {
@@ -186,4 +187,21 @@ func (r *Repository) UpdateUser(ctx context.Context, id int, req UpdateUserReque
 	}
 
 	return &user, nil
+}
+
+func (r *Repository) ResetPassword(ctx context.Context, userID int, password string) error {
+	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
+	if err != nil {
+		return err
+	}
+
+	query := `
+		UPDATE users
+		SET password_hash = $1,
+		    updated_at = CURRENT_TIMESTAMP
+		WHERE id = $2
+	`
+
+	_, err = r.DB.Exec(ctx, query, string(hashedPassword), userID)
+	return err
 }

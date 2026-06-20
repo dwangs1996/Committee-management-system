@@ -60,3 +60,27 @@ export async function updateUser(userId, userData) {
 
   return data.user;
 }
+
+export async function resetUserPassword(userId, password) {
+  const token = localStorage.getItem("cms_token");
+
+  const response = await fetch(
+    `${API_BASE_URL}/api/users/${userId}/reset-password`,
+    {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ password }),
+    },
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to reset password");
+  }
+
+  return data;
+}

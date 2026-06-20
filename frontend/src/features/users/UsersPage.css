@@ -288,7 +288,6 @@
   color: #111827;
 }
 
-
 /*Add responsive Users page CSS*/
 @media (max-width: 900px) {
   .users-hero {
@@ -411,4 +410,35 @@
   flex-wrap: wrap;
   align-items: center;
   padding-top: 4px;
+}
+
+/*Change Reset button to text link*/
+.table-link-button {
+  padding: 0;
+  min-height: auto;
+  border: none;
+  background: transparent;
+  color: #7a5a2e;
+  font-size: 0.73rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.table-link-button:hover {
+  background: transparent;
+  color: #5f421d;
+}
+
+.users-table .table-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.users-table th:last-child,
+.users-table td:last-child {
+  min-width: 110px;
+  width: 110px;
 }

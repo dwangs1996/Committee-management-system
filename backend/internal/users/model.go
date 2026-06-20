@@ -28,3 +28,7 @@ type UpdateUserRequest struct {
 	RoleID   int    `json:"role_id" binding:"required"`
 	IsActive bool   `json:"is_active"`
 }
+
+type ResetPasswordRequest struct {
+	Password string `json:"password" binding:"required,min=6"`
+}

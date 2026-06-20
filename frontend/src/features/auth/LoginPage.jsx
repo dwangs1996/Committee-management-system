@@ -37,11 +37,11 @@ function LoginPage({ onLoginSuccess }) {
   <main className="login-page">
     <section className="login-shell">
       <div className="login-brand-panel">
-        <div className="login-logo-mark">CMS</div>
+        {/* <div className="login-logo-mark">CMS</div> */}
 
         <div>
           <p className="login-eyebrow">Committee Portal</p>
-          <h1>Committee Management System</h1>
+          <h1>Committee Management System</h1><br></br>
           <p className="login-brand-text">
             A secure platform for managing committees, meetings, decisions,
             action items, documents, and reports.
@@ -57,7 +57,7 @@ function LoginPage({ onLoginSuccess }) {
 
       <section className="login-card">
         <div className="login-card-header">
-          <div className="login-small-logo">CMS</div>
+          {/* <div className="login-small-logo">CMS</div> */}
           <div>
             <h2>Welcome back</h2>
             <p>Sign in to continue to your dashboard.</p>
