@@ -43,17 +43,31 @@ function CommitteesPage({ onBack, onOpenCommittee }) {
 
   return (
     <main className="committees-page">
-      <header className="committees-header">
+      <header className="committees-hero">
         <div>
+          <p className="committees-eyebrow">Governance</p>
           <h1>Committee Management</h1>
-          <p>Create, view, and manage committee records.</p>
+          <p className="committees-subtitle">
+            Create, organize, and monitor committees across departments.
+          </p>
         </div>
 
         <div className="committees-header-actions">
-          <button onClick={() => setShowCreateForm(true)}>
+          <button
+            type="button"
+            className="primary-action-button"
+            onClick={() => setShowCreateForm(true)}
+          >
             Create Committee
           </button>
-          <button onClick={onBack}>Back to Dashboard</button>
+
+          <button
+            type="button"
+            className="secondary-action-button"
+            onClick={onBack}
+          >
+            Back to Dashboard
+          </button>
         </div>
       </header>
 
@@ -71,9 +85,17 @@ function CommitteesPage({ onBack, onOpenCommittee }) {
       )}
 
       <section className="committees-card">
-        <h2>Committees</h2>
+        <div className="committees-table-header">
+          <div>
+            <h2>Committees</h2>
+            <p>
+              {filteredCommittees.length} committee
+              {filteredCommittees.length === 1 ? "" : "s"} found
+            </p>
+          </div>
+        </div>
 
-        <div className="filter-row">
+        <div className="committees-toolbar">
           <label>
             Filter by Status
             <select
@@ -87,9 +109,7 @@ function CommitteesPage({ onBack, onOpenCommittee }) {
               <option value="Archived">Archived</option>
             </select>
           </label>
-        </div>
 
-        <div className="filter-row">
           <label>
             Search Committees
             <input
@@ -134,7 +154,13 @@ function CommitteesPage({ onBack, onOpenCommittee }) {
                   <td>{committee.name}</td>
                   <td>{committee.committee_type}</td>
                   <td>{committee.department}</td>
-                  <td>{committee.status}</td>
+                  <td>
+                    <span
+                      className={`committee-status-badge ${committee.status.toLowerCase()}`}
+                    >
+                      {committee.status}
+                    </span>
+                  </td>
                   <td>
                     {committee.start_date
                       ? new Date(committee.start_date).toLocaleDateString()

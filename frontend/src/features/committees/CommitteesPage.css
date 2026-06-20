@@ -312,3 +312,235 @@
     border: 1px solid #cccccc;
   }
 }
+
+/*Add modern Committees header CSS*/
+.committees-hero {
+  max-width: 1100px;
+  margin: 0 auto 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 32px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ffffff 0%, #eaf4ff 75%, #f8f5ef 100%);
+  border: 1px solid rgba(146, 197, 247, 0.7);
+  box-shadow: 0 16px 35px rgba(88, 89, 91, 0.12);
+}
+
+.committees-eyebrow {
+  margin: 0 0 8px;
+  color: #a07a43;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.committees-hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  color: #111827;
+}
+
+.committees-subtitle {
+  margin: 12px 0 0;
+  color: #58595b;
+  font-size: 1rem;
+}
+
+.primary-action-button {
+  background: #92c5f7;
+  color: #111827;
+}
+
+.primary-action-button:hover {
+  background: #7db7f1;
+}
+
+.secondary-action-button {
+  background: #58595b;
+  color: #ffffff;
+}
+
+.secondary-action-button:hover {
+  background: #3f4042;
+}
+
+
+.committees-card {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid rgba(88, 89, 91, 0.14);
+  box-shadow: 0 12px 28px rgba(88, 89, 91, 0.1);
+  overflow-x: auto;
+}
+
+.committees-table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(88, 89, 91, 0.14);
+}
+
+.committees-table-header h2 {
+  margin: 0 0 4px;
+  color: #111827;
+}
+
+.committees-table-header p {
+  margin: 0;
+  color: #58595b;
+}
+
+/*Style Committees toolbar*/
+.committees-toolbar {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 20px;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(146, 197, 247, 0.12);
+  border: 1px solid rgba(146, 197, 247, 0.28);
+}
+
+.committees-toolbar label {
+  margin: 0;
+}
+
+.committees-toolbar input,
+.committees-toolbar select {
+  background: #ffffff;
+}
+
+/*Improve Committees table styling*/
+.committees-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+.committees-table thead {
+  background: rgba(146, 197, 247, 0.22);
+}
+
+.committees-table th {
+  padding: 14px 16px;
+  color: #111827;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid rgba(88, 89, 91, 0.14);
+}
+
+.committees-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(88, 89, 91, 0.1);
+  color: #374151;
+}
+
+.committees-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.committees-table tbody tr:hover {
+  background: rgba(146, 197, 247, 0.12);
+}
+
+.committees-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.clickable-row {
+  cursor: pointer;
+}
+
+
+/*Style Committee status badges*/
+.committee-status-badge {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.committee-status-badge.active {
+  background: rgba(146, 197, 247, 0.35);
+  color: #1f4f7a;
+}
+
+.committee-status-badge.inactive {
+  background: rgba(88, 89, 91, 0.16);
+  color: #58595b;
+}
+
+.committee-status-badge.completed {
+  background: rgba(160, 122, 67, 0.18);
+  color: #7a5a2e;
+}
+
+.committee-status-badge.archived {
+  background: rgba(17, 24, 39, 0.12);
+  color: #111827;
+}
+
+
+/*Add responsive Committees page CSS*/
+@media (max-width: 900px) {
+  .committees-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .committees-header-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .committees-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .committees-card {
+    padding: 18px;
+  }
+
+  .committees-table {
+    min-width: 850px;
+  }
+}
+
+@media (max-width: 600px) {
+  .committees-page {
+    padding: 16px;
+  }
+
+  .committees-hero {
+    padding: 22px;
+  }
+
+  .committees-hero h1 {
+    font-size: 2rem;
+  }
+
+  .committees-header-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .committees-header-actions button {
+    width: 100%;
+  }
+}
