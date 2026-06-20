@@ -61,15 +61,31 @@ function UsersPage({ onBack }) {
 
   return (
     <main className="users-page">
-      <header className="users-header">
+      <header className="users-hero">
         <div>
+          <p className="users-eyebrow">Administration</p>
           <h1>User Management</h1>
-          <p>View system users and their assigned roles.</p>
+          <p className="users-subtitle">
+            Manage user accounts, assigned roles, and active access status.
+          </p>
         </div>
 
         <div className="users-header-actions">
-          <button onClick={() => setShowCreateForm(true)}>Create User</button>
-          <button onClick={onBack}>Back to Dashboard</button>
+          <button
+            type="button"
+            className="primary-action-button"
+            onClick={() => setShowCreateForm(true)}
+          >
+            Create User
+          </button>
+
+          <button
+            type="button"
+            className="secondary-action-button"
+            onClick={onBack}
+          >
+            Back to Dashboard
+          </button>
         </div>
       </header>
 
@@ -92,6 +108,14 @@ function UsersPage({ onBack }) {
       )}
 
       <section className="users-card">
+        <div className="users-table-header">
+          <div>
+            <h2>System Users</h2>
+            <p>
+              {users.length} user account{users.length === 1 ? "" : "s"} found
+            </p>
+          </div>
+        </div>
         {loading && <p>Loading users...</p>}
 
         {error && <p className="users-error">{error}</p>}
@@ -132,7 +156,11 @@ function UsersPage({ onBack }) {
                     </span>
                   </td>
                   <td>
-                    <button type="button" onClick={() => setSelectedUser(user)}>
+                    <button
+                      type="button"
+                      className="table-action-button"
+                      onClick={() => setSelectedUser(user)}
+                    >
                       Edit
                     </button>
                   </td>
