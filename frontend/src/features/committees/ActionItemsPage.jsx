@@ -40,46 +40,51 @@ function ActionItemsPage({ onBack }) {
   return (
     <main className="committees-page">
       <header className="actions-hero">
-  <div>
-    <p className="committees-eyebrow">Action Tracking</p>
-    <h1>All Action Items</h1>
-    <p className="committees-subtitle">
-      Track assigned tasks, deadlines, priorities, and completion status across all meetings.
-    </p>
-  </div>
+        <div>
+          <p className="committees-eyebrow">Action Tracking</p>
+          <h1>All Action Items</h1>
+          <p className="committees-subtitle">
+            Track assigned tasks, deadlines, priorities, and completion status
+            across all meetings.
+          </p>
+        </div>
 
-  <button type="button" className="secondary-action-button" onClick={onBack}>
-    Back to Dashboard
-  </button>
-</header>
+        <button
+          type="button"
+          className="secondary-action-button"
+          onClick={onBack}
+        >
+          Back to Dashboard
+        </button>
+      </header>
 
       {error && <p className="error-message">{error}</p>}
 
       <section className="committees-list meeting-section-card">
-  <div className="committees-table-header">
-    <div>
-      <h2>Action Items</h2>
-      <p>
-        {filteredActionItems.length} action item
-        {filteredActionItems.length === 1 ? "" : "s"} found
-      </p>
-    </div>
-  </div>
-       <div className="actions-toolbar">
-  <label>
-    Filter by Status
-    <select
-      value={statusFilter}
-      onChange={(event) => setStatusFilter(event.target.value)}
-    >
-      <option value="All">All</option>
-      <option value="Open">Open</option>
-      <option value="In Progress">In Progress</option>
-      <option value="Completed">Completed</option>
-      <option value="Deferred">Deferred</option>
-    </select>
-  </label>
-</div>
+        <div className="committees-table-header">
+          <div>
+            <h2>Action Items</h2>
+            <p>
+              {filteredActionItems.length} action item
+              {filteredActionItems.length === 1 ? "" : "s"} found
+            </p>
+          </div>
+        </div>
+        <div className="actions-toolbar">
+          <label>
+            Filter by Status
+            <select
+              value={statusFilter}
+              onChange={(event) => setStatusFilter(event.target.value)}
+            >
+              <option value="All">All</option>
+              <option value="Open">Open</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+              <option value="Deferred">Deferred</option>
+            </select>
+          </label>
+        </div>
 
         {filteredActionItems.length === 0 ? (
           <p>No action items found.</p>
@@ -108,18 +113,20 @@ function ActionItemsPage({ onBack }) {
                     {item.due_date ? item.due_date.substring(0, 10) : "-"}
                   </td>
                   <td>
-  <span className={`committee-status-badge ${item.priority.toLowerCase()}`}>
-    {item.priority}
-  </span>
-</td>
+                    <span
+                      className={`committee-status-badge ${item.priority.toLowerCase()}`}
+                    >
+                      {item.priority}
+                    </span>
+                  </td>
                   <td>
                     <select
-  className={`status-select ${item.status.toLowerCase().replace(" ", "-")}`}
-  value={item.status}
-  onChange={(event) =>
-    handleStatusChange(item, event.target.value)
-  }
->
+                      className={`status-select ${item.status.toLowerCase().replace(" ", "-")}`}
+                      value={item.status}
+                      onChange={(event) =>
+                        handleStatusChange(item, event.target.value)
+                      }
+                    >
                       <option value="Open">Open</option>
                       <option value="In Progress">In Progress</option>
                       <option value="Completed">Completed</option>
