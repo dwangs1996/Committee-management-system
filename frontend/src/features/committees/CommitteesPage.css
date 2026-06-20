@@ -805,3 +805,76 @@
   color: #111827;
 }
 
+
+/*Add All Action Items hero CSS*/
+.actions-hero {
+  max-width: 1100px;
+  margin: 0 auto 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 32px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ffffff 0%, #eaf4ff 75%, #f8f5ef 100%);
+  border: 1px solid rgba(146, 197, 247, 0.7);
+  box-shadow: 0 16px 35px rgba(88, 89, 91, 0.12);
+}
+
+.actions-hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  color: #111827;
+}
+
+/*Style Action Items toolbar*/
+.actions-toolbar {
+  display: grid;
+  grid-template-columns: 220px;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 20px;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(146, 197, 247, 0.12);
+  border: 1px solid rgba(146, 197, 247, 0.28);
+}
+
+.actions-toolbar label {
+  margin: 0;
+}
+
+.actions-toolbar select {
+  background: #ffffff;
+}
+
+/*Style status dropdown*/
+.status-select {
+  min-width: 140px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.status-select.open {
+  background: rgba(146, 197, 247, 0.35);
+  color: #1f4f7a;
+}
+
+.status-select.in-progress {
+  background: rgba(146, 197, 247, 0.22);
+  color: #1f4f7a;
+}
+
+.status-select.completed {
+  background: rgba(17, 24, 39, 0.12);
+  color: #111827;
+}
+
+.status-select.deferred {
+  background: rgba(88, 89, 91, 0.14);
+  color: #58595b;
+}
