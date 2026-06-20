@@ -61,45 +61,86 @@ function CommitteeDetailsPage({ committee, onBack, onSelectMeeting }) {
 
   return (
     <main className="committees-page">
-      <header className="committees-header">
+      <header className="committee-details-hero">
         <div>
+          <p className="committees-eyebrow">Committee Details</p>
           <h1>{committee.name}</h1>
-          <p>{committee.committee_type || "Committee Details"}</p>
+          <p className="committees-subtitle">
+            {committee.committee_type ||
+              "Manage committee information, meetings, and members."}
+          </p>
         </div>
 
         <div className="committees-header-actions">
           <button
+            type="button"
+            className="primary-action-button"
             onClick={() => setShowEditCommitteeForm(!showEditCommitteeForm)}
           >
-            {showEditCommitteeForm ? "Hide Edit Committee" : "Edit Committee"}
+            {showEditCommitteeForm ? "Hide Edit" : "Edit Committee"}
           </button>
 
-          <button onClick={() => setShowAddMeetingForm(!showAddMeetingForm)}>
+          <button
+            type="button"
+            className="primary-action-button"
+            onClick={() => setShowAddMeetingForm(!showAddMeetingForm)}
+          >
             {showAddMeetingForm ? "Hide Meeting Form" : "Create Meeting"}
           </button>
 
-          <button onClick={() => setShowAddMemberForm(!showAddMemberForm)}>
+          <button
+            type="button"
+            className="primary-action-button"
+            onClick={() => setShowAddMemberForm(!showAddMemberForm)}
+          >
             {showAddMemberForm ? "Hide Member Form" : "Add Member"}
           </button>
 
-          <button onClick={onBack}>Back to Committees</button>
+          <button
+            type="button"
+            className="secondary-action-button"
+            onClick={onBack}
+          >
+            Back to Committees
+          </button>
         </div>
       </header>
 
-      <section className="committees-card">
-        <h2>Committee Information</h2>
-        <p>
-          <strong>Department:</strong> {committee.department || "-"}
-        </p>
-        <p>
-          <strong>Status:</strong> {committee.status}
-        </p>
-        <p>
-          <strong>Description:</strong> {committee.description || "-"}
-        </p>
-        <p>
-          <strong>Purpose:</strong> {committee.purpose || "-"}
-        </p>
+      <section className="committees-card committee-info-card">
+        <div className="committees-table-header">
+          <div>
+            <h2>Committee Information</h2>
+            <p>Overview and purpose of this committee</p>
+          </div>
+        </div>
+
+        <div className="committee-info-grid">
+          <div>
+            <span>Department: </span>
+            <strong>{committee.department || "-"}</strong>
+          </div>
+
+          <div>
+            <span>Status: </span>
+            <strong>
+              <span
+                className={`committee-status-badge ${committee.status.toLowerCase()}`}
+              >
+                {committee.status}
+              </span>
+            </strong>
+          </div>
+
+          <div>
+            <span>Description: </span>
+            <strong>{committee.description || "-"}</strong>
+          </div>
+
+          <div>
+            <span>Purpose: </span>
+            <strong>{committee.purpose || "-"}</strong>
+          </div>
+        </div>
       </section>
 
       {showEditCommitteeForm && (
@@ -133,7 +174,15 @@ function CommitteeDetailsPage({ committee, onBack, onSelectMeeting }) {
       )}
 
       <section className="committees-card">
-        <h2>Meetings</h2>
+        <div className="committees-table-header">
+          <div>
+            <h2>Meetings</h2>
+            <p>
+              {meetings.length} meeting{meetings.length === 1 ? "" : "s"}{" "}
+              scheduled
+            </p>
+          </div>
+        </div>
 
         {loading && <p>Loading meetings...</p>}
 
@@ -174,7 +223,13 @@ function CommitteeDetailsPage({ committee, onBack, onSelectMeeting }) {
                     {meeting.end_time ? ` - ${meeting.end_time}` : ""}
                   </td>
                   <td>{meeting.venue || "-"}</td>
-                  <td>{meeting.status}</td>
+                  <td>
+                    <span
+                      className={`committee-status-badge ${meeting.status.toLowerCase()}`}
+                    >
+                      {meeting.status}
+                    </span>
+                  </td>
                   <td>{meeting.agenda || "-"}</td>
                 </tr>
               ))}
@@ -184,7 +239,14 @@ function CommitteeDetailsPage({ committee, onBack, onSelectMeeting }) {
       </section>
 
       <section className="committees-card">
-        <h2>Committee Members</h2>
+        <div className="committees-table-header">
+          <div>
+            <h2>Committee Members</h2>
+            <p>
+              {members.length} member{members.length === 1 ? "" : "s"} assigned
+            </p>
+          </div>
+        </div>
 
         {loading && <p>Loading members...</p>}
 
@@ -213,7 +275,13 @@ function CommitteeDetailsPage({ committee, onBack, onSelectMeeting }) {
                   <td>{member.full_name}</td>
                   <td>{member.email}</td>
                   <td>{member.committee_role}</td>
-                  <td>{member.status}</td>
+                  <td>
+                    <span
+                      className={`committee-status-badge ${member.status.toLowerCase()}`}
+                    >
+                      {member.status}
+                    </span>
+                  </td>
                   <td>
                     {member.appointment_date
                       ? new Date(member.appointment_date).toLocaleDateString()
