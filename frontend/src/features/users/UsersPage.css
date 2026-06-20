@@ -458,3 +458,11 @@
 .table-link-button.success:hover {
   color: #085d3a;
 }
+
+.table-link-button.edit {
+  color: #1f5f99;
+}
+
+.table-link-button.edit:hover {
+  color: #16456f;
+}

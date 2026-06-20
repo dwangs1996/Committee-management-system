@@ -19,42 +19,52 @@ function UsersPage({ onBack }) {
   const [showCreateForm, setShowCreateForm] = useState(false);
 
   async function loadUsers() {
-  try {
-    setLoading(true);
-    const usersData = await getUsers();
-    setUsers(usersData);
-  } catch (err) {
-    setError(err.message);
-  } finally {
-    setLoading(false);
+    try {
+      setLoading(true);
+      const usersData = await getUsers();
+      setUsers(usersData);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
   }
-}
 
-useEffect(() => {
-  loadUsers();
-}, []);
+  useEffect(() => {
+    loadUsers();
+  }, []);
 
-function getRoleIdFromUser(user) {
-  if (!user.roles || user.roles.length === 0) {
+  function getRoleIdFromUser(user) {
+    if (!user.roles || user.roles.length === 0) {
+      return 4;
+    }
+
+    const roleName = user.roles[0];
+
+    if (roleName === "Administrator") {
+      return 1;
+    }
+
+    if (roleName === "Committee Secretary") {
+      return 2;
+    }
+
+    if (roleName === "Committee Member") {
+      return 3;
+    }
+
     return 4;
   }
 
-  const roleName = user.roles[0];
+  function getCurrentUser() {
+    const storedUser = localStorage.getItem("cms_user");
 
-  if (roleName === "Administrator") {
-    return 1;
+    if (!storedUser) {
+      return null;
+    }
+
+    return JSON.parse(storedUser);
   }
-
-  if (roleName === "Committee Secretary") {
-    return 2;
-  }
-
-  if (roleName === "Committee Member") {
-    return 3;
-  }
-
-  return 4;
-}
 
   async function handleUpdateUser(userData) {
     try {
@@ -103,33 +113,40 @@ function getRoleIdFromUser(user) {
   }
 
   async function handleToggleUserStatus(user) {
-  const actionText = user.is_active ? "deactivate" : "reactivate";
+    const actionText = user.is_active ? "deactivate" : "reactivate";
 
-  const confirmed = window.confirm(
-    `Are you sure you want to ${actionText} ${user.full_name}?`,
-  );
+    const currentUser = getCurrentUser();
 
-  if (!confirmed) {
-    return;
+    if (currentUser && currentUser.id === user.id && user.is_active) {
+      alert("You cannot deactivate your own account while logged in.");
+      return;
+    }
+
+    const confirmed = window.confirm(
+      `Are you sure you want to ${actionText} ${user.full_name}?`,
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    try {
+      setError("");
+
+      await updateUser(user.id, {
+        full_name: user.full_name,
+        email: user.email,
+        role_id: getRoleIdFromUser(user),
+        is_active: !user.is_active,
+      });
+
+      await loadUsers();
+      alert(`User ${actionText}d successfully`);
+    } catch (err) {
+      setError(err.message);
+      alert(err.message);
+    }
   }
-
-  try {
-    setError("");
-
-    await updateUser(user.id, {
-      full_name: user.full_name,
-      email: user.email,
-      role_id: getRoleIdFromUser(user),
-      is_active: !user.is_active,
-    });
-
-    await loadUsers();
-    alert(`User ${actionText}d successfully`);
-  } catch (err) {
-    setError(err.message);
-    alert(err.message);
-  }
-}
 
   return (
     <main className="users-page">
@@ -239,10 +256,10 @@ function getRoleIdFromUser(user) {
                     <div className="table-actions">
                       <button
                         type="button"
-                        className="table-action-button"
+                        className="table-link-button edit"
                         onClick={() => setSelectedUser(user)}
                       >
-                        Edit User
+                        Edit user
                       </button>
 
                       <button
@@ -254,12 +271,12 @@ function getRoleIdFromUser(user) {
                       </button>
 
                       <button
-  type="button"
-  className={`table-link-button ${user.is_active ? "danger" : "success"}`}
-  onClick={() => handleToggleUserStatus(user)}
->
-  {user.is_active ? "Deactivate" : "Reactivate"}
-</button>
+                        type="button"
+                        className={`table-link-button ${user.is_active ? "danger" : "success"}`}
+                        onClick={() => handleToggleUserStatus(user)}
+                      >
+                        {user.is_active ? "Deactivate" : "Reactivate"}
+                      </button>
                     </div>
                   </td>
                 </tr>
