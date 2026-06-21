@@ -69,6 +69,10 @@ func (h *Handler) GetAgendasByMeetingID(c *gin.Context) {
 		return
 	}
 
+	if agendas == nil {
+		agendas = []MeetingAgendaResponse{}
+	}
+
 	c.JSON(http.StatusOK, gin.H{
 		"agendas": agendas,
 	})

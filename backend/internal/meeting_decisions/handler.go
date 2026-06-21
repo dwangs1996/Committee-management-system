@@ -62,14 +62,18 @@ func (h *Handler) GetDecisionsByMeetingID(c *gin.Context) {
 	}
 
 	decisions, err := h.Service.GetDecisionsByMeetingID(c.Request.Context(), meetingID)
-	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{
-			"message": err.Error(),
-		})
-		return
-	}
-
-	c.JSON(http.StatusOK, gin.H{
-		"decisions": decisions,
+if err != nil {
+	c.JSON(http.StatusBadRequest, gin.H{
+		"message": err.Error(),
 	})
+	return
+}
+
+if decisions == nil {
+	decisions = []MeetingDecision{}
+}
+
+c.JSON(http.StatusOK, gin.H{
+	"decisions": decisions,
+})
 }

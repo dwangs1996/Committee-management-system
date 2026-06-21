@@ -126,6 +126,10 @@ func (h *Handler) GetDocumentsByMeetingID(c *gin.Context) {
 		return
 	}
 
+	if documents == nil {
+		documents = []MeetingDocument{}
+	}
+
 	c.JSON(http.StatusOK, gin.H{
 		"documents": documents,
 	})

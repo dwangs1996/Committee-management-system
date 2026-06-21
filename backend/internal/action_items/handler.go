@@ -69,6 +69,10 @@ func (h *Handler) GetActionItemsByMeetingID(c *gin.Context) {
 		return
 	}
 
+	if items == nil {
+		items = []ActionItem{}
+	}
+
 	c.JSON(http.StatusOK, gin.H{
 		"action_items": items,
 	})
@@ -81,6 +85,10 @@ func (h *Handler) GetAllActionItems(c *gin.Context) {
 			"message": err.Error(),
 		})
 		return
+	}
+
+	if items == nil {
+		items = []ActionItem{}
 	}
 
 	c.JSON(http.StatusOK, gin.H{

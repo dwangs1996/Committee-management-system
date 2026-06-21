@@ -69,6 +69,10 @@ func (h *Handler) GetMembersByCommitteeID(c *gin.Context) {
 		return
 	}
 
+	if members == nil {
+		members = []CommitteeMemberResponse{}
+	}
+
 	c.JSON(http.StatusOK, gin.H{
 		"members": members,
 	})

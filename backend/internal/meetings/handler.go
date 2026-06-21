@@ -78,6 +78,10 @@ func (h *Handler) GetMeetingsByCommitteeID(c *gin.Context) {
 		return
 	}
 
+	if meetings == nil {
+		meetings = []MeetingResponse{}
+	}
+
 	c.JSON(http.StatusOK, gin.H{
 		"meetings": meetings,
 	})
@@ -90,6 +94,10 @@ func (h *Handler) GetAllMeetings(c *gin.Context) {
 			"message": err.Error(),
 		})
 		return
+	}
+
+	if meetings == nil {
+		meetings = []MeetingResponse{}
 	}
 
 	c.JSON(http.StatusOK, gin.H{
