@@ -480,8 +480,7 @@ function MeetingDetailsPage({ meeting, onBack }) {
               <tr>
                 <th>Title</th>
                 <th>Description</th>
-                <th>Decision ID</th>
-                <th>Assigned User ID</th>
+                <th>Assigned User</th>
                 <th>Due Date</th>
                 <th>Priority</th>
                 <th>Status</th>
@@ -493,8 +492,7 @@ function MeetingDetailsPage({ meeting, onBack }) {
                 <tr key={item.id}>
                   <td>{item.title}</td>
                   <td>{item.description || "-"}</td>
-                  <td>{item.decision_id || "-"}</td>
-                  <td>{item.assigned_user_id || "-"}</td>
+                  <td>{item.assigned_user_name || "-"}</td>
                   <td>
                     {item.due_date ? item.due_date.substring(0, 10) : "-"}
                   </td>

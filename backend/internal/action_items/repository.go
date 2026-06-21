@@ -64,10 +64,23 @@ func (r *Repository) CreateActionItem(ctx context.Context, item ActionItem) (*Ac
 
 func (r *Repository) GetActionItemsByMeetingID(ctx context.Context, meetingID int) ([]ActionItem, error) {
 	query := `
-		SELECT id, meeting_id, decision_id, title, description, assigned_user_id, due_date, priority, status, created_at, updated_at
-		FROM action_items
-		WHERE meeting_id = $1
-		ORDER BY id ASC
+		SELECT 
+			ai.id,
+			ai.meeting_id,
+			ai.decision_id,
+			ai.title,
+			ai.description,
+			ai.assigned_user_id,
+			u.full_name AS assigned_user_name,
+			ai.due_date,
+			ai.priority,
+			ai.status,
+			ai.created_at,
+			ai.updated_at
+		FROM action_items ai
+		LEFT JOIN users u ON ai.assigned_user_id = u.id
+		WHERE ai.meeting_id = $1
+		ORDER BY ai.id ASC
 	`
 
 	rows, err := r.DB.Query(ctx, query, meetingID)
@@ -88,6 +101,7 @@ func (r *Repository) GetActionItemsByMeetingID(ctx context.Context, meetingID in
 			&item.Title,
 			&item.Description,
 			&item.AssignedUserID,
+			&item.AssignedUserName,
 			&item.DueDate,
 			&item.Priority,
 			&item.Status,
